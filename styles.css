@@ -642,15 +642,6 @@ a:focus-visible {
   border-radius: 6px;
 }
 
-/* On phones the tall windows share the last row. */
-@media (max-width: 719.98px) {
-  .project-plugins .is-tall {
-    order: 1;
-    flex: 1;
-    min-width: 0;
-  }
-}
-
 /* Two to a row, each as wide as its shape needs for both to be the same height. */
 @media (min-width: 720px) {
   .project-plugins img {
