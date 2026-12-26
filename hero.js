@@ -1,7 +1,7 @@
 // Hero background: raccoons in front of a big moon, with "Rocco" in red
 // cursive. It is made like a print: blocks, chain mesh, contour lines and runs
-// of letters set in character cells, engraved fur and cut-paper stars, on
-// grainy paper. The raccoons watch the pointer and blink. Light mode is cream
+// of letters set in character cells, raccoons typed in smaller characters, and
+// cut-paper stars, on grainy paper. The raccoons watch the pointer and blink. Light mode is cream
 // paper and dark mode is black. The animation pauses off screen or in a hidden
 // tab, and holds a single frame when the visitor prefers reduced motion.
 (function () {
@@ -16,25 +16,26 @@
   var FPS = 15;
 
   // Inks, in the order the palettes list them, after 0 for none.
-  var PALE = 1, TYPE = 2, GLOW = 3, GLOW2 = 4, LINE = 5, LINE2 = 6, MOON = 7, MOON2 = 8, COLD = 9, RUST = 10;
+  var PALE = 1, TYPE = 2, GLOW = 3, GLOW2 = 4, LINE = 5, LINE2 = 6, MOON = 7, MOON2 = 8, COLD = 9;
   var COLORS = {
-    //      pale       type       glow       glow2      line       line2      moon       moon2      cold       rust
-    dark: ['#fff0d8', '#5a2a08', '#151b4a', '#2b1a58', '#ffe02e', '#7d9bff', '#ffb52e', '#f0861c', '#3f63ff', '#c2502a'],
-    light: ['#2a2326', '#7a3a0c', '#cfdcff', '#e3cdf0', '#ffd400', '#2444ff', '#ffb52e', '#f58a1f', '#2444ff', '#c2502a']
+    //      pale       type       glow       glow2      line       line2      moon       moon2      cold
+    dark: ['#fff0d8', '#5a2a08', '#151b4a', '#2b1a58', '#ffe02e', '#7d9bff', '#ffb52e', '#f0861c', '#3f63ff'],
+    light: ['#2a2326', '#7a3a0c', '#cfdcff', '#e3cdf0', '#ffd400', '#2444ff', '#ffb52e', '#f58a1f', '#2444ff']
   };
   var PLATES = {
     dark: { star: '#ffd51a', word: '#ff1a3c', word2: '#e3122f', edge: '#ffe02e', rim: '#8fa6ff', fleck: 255 },
     light: { star: '#ffc800', word: '#ff1a3c', word2: '#e3122f', edge: '#ffd400', rim: '#1d1a26', fleck: 120 }
   };
-  // The coat: the ground colour of each part, then its lit and shaded hairs.
+  // The coat: the ground behind each part, its shaded, middle and lit
+  // characters, and how light it is from 0 to 1.
   var COAT = [null,
-    ['#4b4652', '#c9b8a4', '#1d1a26'],    // grey fur
-    ['#0d0b14', '#3b3768', '#000000'],    // the mask, the rings and the feet
-    ['#e2d0b0', '#fff8ea', '#8f7b6c'],    // brows, muzzle and cheeks
-    ['#08070c', '#23202e', '#000000'],    // nose
-    ['#6d4a48', '#d99a74', '#2b1a22'],    // inside the ears
-    ['#8d8078', '#f1dfc2', '#3a3038'],    // pale rings
-    ['#5a4238', '#e0a271', '#1f151c']     // brown back
+    ['#2b2731', '#857c86', '#bdb0a8', '#f3e6d0', 0.5],     // grey fur
+    ['#08070d', '#37326a', '#544d9c', '#7a72d0', 0.32],     // the mask, the rings and the feet
+    ['#75675a', '#e0ceb0', '#fff2da', '#ffffff', 0.84],    // brows, muzzle and cheeks
+    ['#050408', '#26222f', '#4a4458', '#8d86a0', 0.3],     // nose
+    ['#3f2226', '#a85a4c', '#e08a68', '#ffbd98', 0.5],     // inside the ears
+    ['#584c48', '#c2b09a', '#f0dec2', '#fff8ea', 0.78],    // pale rings
+    ['#3a2219', '#a8623e', '#e39458', '#ffc68c', 0.55]     // brown back
   ];
   var FUR = 1, DARK = 2, WHITE = 3, NOSE = 4, EAR = 5, RING = 6, BACK = 7;
 
@@ -180,6 +181,7 @@
   // ── the raccoons ──
   // Each is placed by the middle of its head and half the width of it. The
   // little one hides behind the name, so only its head and paws are drawn.
+  function typeSize(z, least, most) { return Math.round(Math.max(least, Math.min(most, z)) * 2) / 2; }
   function placeCoons() {
     var s, big, small = null;
     if (upright) {
@@ -195,6 +197,9 @@
     // It sits in the gap over the small letters, beside the R.
     var t = name.high * 0.235;
     small = { x: name.left + name.wide * 0.69, y: name.top + name.high * 0.335, s: t, base: name.top + name.high * 0.565 };
+    // The size of the characters each is typed in.
+    big.type = typeSize(s / 18, 6, 12);
+    small.type = typeSize(t / 12.5, 4.5, 8.5);
     back = big;
     faces = [big, small];
     moon = { x: big.x - s * 0.12, y: big.y - s * 0.2, r: s * 1.52 };
@@ -248,19 +253,21 @@
     });
   }
 
-  // Sets a list of parts in blocks: a contour, the ground colours, then hairs
-  // that follow the way the coat lies.
-  function press(p, step, parts, seen, mark) {
-    var nx = Math.ceil(W / step), ny = Math.ceil(H / step), part = new Uint8Array(nx * ny), lie = new Float32Array(nx * ny);
+  // Sets a list of parts in blocks: a contour and a dark ground. The coat is
+  // then typed over it, `size` high, in characters that get denser with the
+  // light and lean the way the hair lies.
+  function press(p, step, parts, seen) {
+    var nx = Math.ceil(W / step), ny = Math.ceil(H / step), part = new Uint8Array(nx * ny), size = new Float32Array(nx * ny), lie = new Float32Array(nx * ny);
     var ink = PLATES[theme()], x, y, i;
     parts.forEach(function (q) {
       var on = raster(nx, ny, step, step, q.paint);
       for (var i = 0; i < on.length; i++) {
         if (!on[i]) continue;
         part[i] = q.coat;
+        size[i] = q.size;
         lie[i] = q.lie((i % nx + 0.5) * step, (Math.floor(i / nx) + 0.5) * step);
         var c = Math.floor((i % nx + 0.5) * step / cw), r = Math.floor((Math.floor(i / nx) + 0.5) * step / ch);
-        if (c < cols && r < rows) seen[r * cols + c] = q.mark || mark;
+        if (c < cols && r < rows) seen[r * cols + c] = 1;
       }
     });
     var trim = Math.max(1, Math.round((narrow ? 1.2 : 2) * dpr)) / dpr;
@@ -283,44 +290,50 @@
         p.fillRect(x * step, y * step, step, step);
       }
     }
-    // Hairs, gathered by colour and weight.
-    var gap = narrow ? 2 : 2.7, sets = {};
-    for (var py = gap / 2, m = 0; py < H; py += gap, m++) {
-      for (var px = gap / 2, n = 0; px < W; px += gap, n++) {
-        i = Math.floor(py / step) * nx + Math.floor(px / step);
-        if (!part[i]) continue;
-        var h = hash(n, m, 131), a = lie[i] + (h - 0.5) * 0.5 + (noise(px / 26, py / 26, 132) - 0.5) * 0.7;
-        var long = (narrow ? 3.5 : 5) + 6 * hash(n, m, 133) * (narrow ? 0.6 : 1);
-        var x0 = px + (hash(n, m, 134) - 0.5) * gap, y0 = py + (hash(n, m, 135) - 0.5) * gap, x1 = x0 + Math.cos(a) * long, y1 = y0 + Math.sin(a) * long;
-        if (x1 < 0 || y1 < 0 || x1 >= W || y1 >= H || !part[Math.floor(y1 / step) * nx + Math.floor(x1 / step)]) continue;
-        // Locks of the coat catch the light together.
-        var tone = noise(px / 11, py / 11, 136) * 0.65 + hash(n, m, 137) * 0.35;
-        if (tone > 0.4 && tone < 0.52) continue;
-        var key = part[i] + (tone > 0.46 ? 'a' : 'b') + (h > 0.6 ? 1 : 0);
-        (sets[key] || (sets[key] = [])).push(x0, y0, x1, y1);
+    var sizes = parts.map(function (q) { return q.size; }).filter(function (v, i, all) { return all.indexOf(v) === i; });
+    sizes.forEach(function (z) {
+      var gw = z * 0.6, gh = z * 0.9;
+      setType(p, z);
+      for (var v = 0; v * gh < H; v++) {
+        for (var u = 0; u * gw < W; u++) {
+          var px = (u + 0.5) * gw, py = (v + 0.5) * gh, k = Math.floor(py / step) * nx + Math.floor(px / step);
+          if (px >= W || py >= H || !part[k] || size[k] !== z) continue;
+          // Locks of the coat catch the light together, more so from above.
+          var coat = COAT[part[k]], a = lie[k] + (noise(px / 26, py / 26, 132) - 0.5) * 0.7, h = hash(u, v, 137);
+          var lock = noise((px * Math.cos(a) + py * Math.sin(a)) / (z * 2.6), (py * Math.cos(a) - px * Math.sin(a)) / (z * 0.95), 136);
+          var tone = Math.max(0, Math.min(0.999, coat[4] + (lock - 0.5) * 0.7 + (h - 0.5) * 0.2 - Math.sin(lie[k]) * 0.07));
+          var shade = coat[tone < coat[4] - 0.12 ? 1 : tone < coat[4] + 0.12 ? 2 : 3];
+          var hair = tone > 0.22 && tone < 0.62 && h < 0.62;
+          strike(p, hair ? '-\\|/'.charAt(((Math.round(a / (Math.PI / 4)) % 4) + 4) % 4) : RAMP.charAt(Math.floor(tone * RAMP.length)), px, py + z * 0.32, shade);
+        }
       }
-    }
-    Object.keys(sets).forEach(function (key) {
-      var l = sets[key];
-      p.strokeStyle = COAT[+key.charAt(0)][key.charAt(1) === 'a' ? 1 : 2];
-      p.lineWidth = key.charAt(2) === '1' ? 1.25 : 0.7;
-      p.beginPath();
-      for (var i = 0; i < l.length; i += 4) { p.moveTo(l[i], l[i + 1]); p.lineTo(l[i + 2], l[i + 3]); }
-      p.stroke();
     });
+  }
+
+  // Characters from sparse to dense.
+  var RAMP = '.:;~=+*oxa%&8#@';
+  function setType(p, z) {
+    p.font = z + 'px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+    p.textAlign = 'center';
+    p.lineWidth = z * 0.07;
+  }
+  function strike(p, c, x, y, color) {
+    p.fillStyle = p.strokeStyle = color;
+    p.fillText(c, x, y);
+    p.strokeText(c, x, y);    // pressed a little harder than the regular weight
   }
 
   function headParts(f) {
     return HEAD.map(function (h) {
       return {
-        coat: h[0], mark: 1,
+        coat: h[0], size: f.type,
         paint: function (p) { p.translate(f.x, f.y); p.scale(f.s, f.s); h[1](p); },
         lie: function (x, y) { return Math.atan2(y - f.y - f.s * 0.18, x - f.x); }
       };
     });
   }
   function pawParts(f) {
-    return { coat: DARK, mark: 1, paint: function (p) { p.translate(f.x, f.base); p.scale(f.s, f.s); paws(0)(p); }, lie: function () { return Math.PI / 2; } };
+    return { coat: DARK, size: f.type, paint: function (p) { p.translate(f.x, f.base); p.scale(f.s, f.s); paws(0)(p); }, lie: function () { return Math.PI / 2; } };
   }
 
   function printCoons() {
@@ -340,7 +353,7 @@
       (function (n) {
         var a = along(n / RINGS), b = along((n + 1) / RINGS), way = Math.atan2(b[1] - a[1], b[0] - a[0]);
         parts.push({
-          coat: n % 2 ? RING : DARK, mark: 2,
+          coat: n % 2 ? RING : DARK, size: f.type,
           paint: function (p) {
             for (var i = 0; i <= 14; i++) {
               var t = (n + i / 14) / RINGS, q = along(t);
@@ -354,14 +367,14 @@
     // A hunched back, a paler chest, and the front legs.
     var top = f.y + s * 0.1, tall = end - top;
     function down(x, y) { return Math.PI / 2 + Math.max(-0.9, Math.min(0.9, -(x - f.x) / s * 0.75)); }
-    function body(coat, pts, mark) {
-      parts.push({ coat: coat, mark: mark, lie: down, paint: function (p) { round(p, pts.map(function (q) { return [f.x + q[0] * s, top + q[1] * tall]; })); } });
+    function body(coat, pts) {
+      parts.push({ coat: coat, size: f.type, lie: down, paint: function (p) { round(p, pts.map(function (q) { return [f.x + q[0] * s, top + q[1] * tall]; })); } });
     }
-    body(BACK, [[0, -0.1], [0.75, 0], [1.0, 0.45], [1.14, 0.9], [1.1, 1.25], [-1.1, 1.25], [-1.14, 0.9], [-1.0, 0.45], [-0.75, 0]], 2);
-    body(FUR, [[0, 0.1], [0.7, 0.3], [0.86, 0.75], [0.8, 1.25], [-0.8, 1.25], [-0.86, 0.75], [-0.7, 0.3]], 2);
-    body(RING, [[0, 0.3], [0.34, 0.45], [0.3, 0.85], [0.12, 1.2], [-0.12, 1.2], [-0.3, 0.85], [-0.34, 0.45]], 1);
+    body(BACK, [[0, -0.1], [0.75, 0], [1.0, 0.45], [1.14, 0.9], [1.1, 1.25], [-1.1, 1.25], [-1.14, 0.9], [-1.0, 0.45], [-0.75, 0]]);
+    body(FUR, [[0, 0.1], [0.7, 0.3], [0.86, 0.75], [0.8, 1.25], [-0.8, 1.25], [-0.86, 0.75], [-0.7, 0.3]]);
+    body(RING, [[0, 0.3], [0.34, 0.45], [0.3, 0.85], [0.12, 1.2], [-0.12, 1.2], [-0.3, 0.85], [-0.34, 0.45]]);
     parts = parts.concat(headParts(f), headParts(faces[1]));
-    press(p, step, parts, coats, 1);
+    press(p, step, parts, coats);
     return p.canvas;
   }
 
@@ -369,7 +382,7 @@
   function printFronts() {
     var p = plate(), step = Math.max(2, Math.round((narrow ? 1.6 : 2.4) * dpr)) / dpr;
     front = new Uint8Array(cols * rows);
-    press(p, step, upright ? [pawParts(faces[1])] : faces.map(pawParts), front, 1);
+    press(p, step, upright ? [pawParts(faces[1])] : faces.map(pawParts), front);
     eyes = p;
     faces.forEach(function (f, n) {
       look[n].key = '';
@@ -399,22 +412,28 @@
       });
       [-1, 1].forEach(function (side) {
         var x = f.x + side * s * 0.39, y = f.y + s * 0.03, r = s * (n ? 0.14 : 0.15);
-        eyes.save();
-        eyes.fillStyle = '#000';
+        eyes.fillStyle = '#050408';
         oval(eyes, x, y, r * 1.22, r * 1.16);
-        eyes.beginPath();
-        eyes.ellipse(x, y, r, r * Math.max(0.06, 1 - lid), 0, 0, Math.PI * 2);
-        eyes.clip();
-        eyes.fillStyle = '#ffb01f';
-        oval(eyes, x, y, r, r);
-        eyes.fillStyle = '#ffe27a';
-        oval(eyes, x + r * 0.1, y + r * 0.45, r * 0.72, r * 0.42);
-        eyes.fillStyle = '#0a0810';
-        oval(eyes, x + qx * r * 0.36, y + qy * r * 0.32, r * 0.62, r * 0.66);
-        eyes.fillStyle = '#fff';
-        oval(eyes, x + qx * r * 0.3 - r * 0.26, y + qy * r * 0.26 - r * 0.3, r * 0.21, r * 0.21);
-        oval(eyes, x + qx * r * 0.3 + r * 0.24, y + qy * r * 0.26 + r * 0.24, r * 0.09, r * 0.09);
-        eyes.restore();
+        eyes.fillStyle = '#a85f08';
+        oval(eyes, x, y, r, r * Math.max(0.06, 1 - lid));
+        eyes.fillStyle = '#050408';
+        if (lid < 0.5) oval(eyes, x + qx * r * 0.36, y + qy * r * 0.32, r * 0.6, r * 0.62);
+        // Eyes are typed too, a little finer: pupil, iris and two glints.
+        var z = f.type * 0.8, gw = z * 0.6, gh = z * 0.9, open = Math.max(0.1, 1 - lid);
+        setType(eyes, z);
+        for (var v = -Math.ceil(r / gh); v <= r / gh; v++) {
+          for (var u = -Math.ceil(r / gw); u <= r / gw; u++) {
+            var ex = u * gw / r, ey = v * gh / r, c;
+            if (ex * ex + ey * ey / (open * open) > 1.02) continue;
+            var color;
+            var pupil = Math.hypot(ex - qx * 0.36, ey - qy * 0.32), glint = Math.hypot(ex - qx * 0.3 + 0.26, ey - qy * 0.26 + 0.3);
+            if (glint < 0.24) { color = '#ffffff'; c = '@'; }
+            else if (Math.hypot(ex - qx * 0.3 - 0.24, ey - qy * 0.26 - 0.24) < 0.11) { color = '#ffffff'; c = '*'; }
+            else if (pupil < 0.6) { color = '#3a3358'; c = '.'; }
+            else { color = ey > 0.3 ? '#ffe27a' : '#ffab1a'; c = pupil < 0.78 ? '0' : '@'; }
+            strike(eyes, c, x + u * gw, y + v * gh + z * 0.32, color);
+          }
+        }
       });
     });
   }
@@ -563,12 +582,6 @@
           g.plate[i] |= COON;
           g.ch[i] = 0;
           g.tex[i] = 0;
-          // Patches of mesh and type are overprinted on the back and the tail.
-          if (coats[i] > 1) {
-            var over = noise(x / 6, y / 2.7, 82);
-            if (over > 0.86) { g.tex[i] = MESH; g.texInk[i] = over > 0.89 ? COLD : RUST; g.bg[i] = 0; }
-            else if (over < 0.4 && noise(x / 4, y * 3.1, 45) > 0.78) g.type(i, letter(x, y, 46), night ? PALE : MOON);
-          }
         }
         if (word[i]) {
           g.plate[i] |= SCRIPT;
@@ -636,8 +649,7 @@
         if (level) {
           ctx.globalAlpha = level / 7;
           if (g.bg[i]) { ctx.fillStyle = color(g.bg[i]); ctx.fillRect(X, Y, w, h); }
-          var over = g.tex[i] && coats[i] > 1 && g.plate[i] & COON;
-          if (g.tex[i] && !over) ctx.drawImage(tile(g.tex[i], color(g.texInk[i])), X, Y);
+          if (g.tex[i]) ctx.drawImage(tile(g.tex[i], color(g.texInk[i])), X, Y);
           if (e) {
             ctx.fillStyle = color(line);
             if (e & 1) ctx.fillRect(X, Y, w, s);
@@ -653,7 +665,6 @@
             if (!(g.plate[i] & n)) continue;
             ctx.globalAlpha = 1;
             ctx.drawImage(plates[n], X, Y, w, h, X, Y, w, h);
-            if (n === COON && over) ctx.drawImage(tile(g.tex[i], color(g.texInk[i])), X, Y);
           }
           if (g.ch[i]) {
             ctx.fillStyle = color(g.ink[i]);
