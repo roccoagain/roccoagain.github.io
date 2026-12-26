@@ -1,8 +1,9 @@
 // Hero background: raccoons in front of a big moon, with "Rocco" in red
 // cursive. It is made like a print: blocks, chain mesh, contour lines and runs
-// of letters set in character cells, raccoons typed in smaller characters, and
-// cut-paper stars, on grainy paper. The raccoons watch the pointer and blink. Light mode is cream
-// paper and dark mode is black. The animation pauses off screen or in a hidden
+// of letters set in character cells, and cut-paper stars, on grainy paper. The
+// raccoons are photographs typed out in smaller characters: one walks along the
+// letters, and one leans on the line below, its eyes catching the light. Light
+// mode is cream paper and dark mode is black. The animation pauses off screen or in a hidden
 // tab, and holds a single frame when the visitor prefers reduced motion.
 (function () {
   var hero = document.querySelector('.hero');
@@ -23,21 +24,11 @@
     light: ['#2a2326', '#7a3a0c', '#cfdcff', '#e3cdf0', '#ffd400', '#2444ff', '#ffb52e', '#f58a1f', '#2444ff']
   };
   var PLATES = {
-    dark: { star: '#ffd51a', word: '#ff1a3c', word2: '#e3122f', edge: '#ffe02e', rim: '#8fa6ff', fleck: 255 },
-    light: { star: '#ffc800', word: '#ff1a3c', word2: '#e3122f', edge: '#ffd400', rim: '#1d1a26', fleck: 120 }
+    dark: { star: '#ffd51a', word: '#ff1a3c', word2: '#e3122f', edge: '#ffe02e', fleck: 255 },
+    light: { star: '#ffc800', word: '#ff1a3c', word2: '#e3122f', edge: '#ffd400', fleck: 120 }
   };
-  // The coat: the ground behind each part, its shaded, middle and lit
-  // characters, and how light it is from 0 to 1.
-  var COAT = [null,
-    ['#2b2731', '#857c86', '#bdb0a8', '#f3e6d0', 0.5],     // grey fur
-    ['#08070d', '#37326a', '#544d9c', '#7a72d0', 0.32],     // the mask, the rings and the feet
-    ['#75675a', '#e0ceb0', '#fff2da', '#ffffff', 0.84],    // brows, muzzle and cheeks
-    ['#050408', '#26222f', '#4a4458', '#8d86a0', 0.3],     // nose
-    ['#3f2226', '#a85a4c', '#e08a68', '#ffbd98', 0.5],     // inside the ears
-    ['#584c48', '#c2b09a', '#f0dec2', '#fff8ea', 0.78],    // pale rings
-    ['#3a2219', '#a8623e', '#e39458', '#ffc68c', 0.55]     // brown back
-  ];
-  var FUR = 1, DARK = 2, WHITE = 3, NOSE = 4, EAR = 5, RING = 6, BACK = 7;
+  // The raccoons run from shadow to light through these.
+  var TONES = [[0, 5, 5, 12], [0.2, 38, 36, 66], [0.42, 104, 96, 112], [0.62, 176, 160, 146], [0.82, 240, 222, 190], [1, 255, 252, 244]];
 
   // Zones, from back to front. The one in front draws the contour between two.
   var AIR = 1, AIR2 = 2, DISC = 3;
@@ -94,7 +85,8 @@
   var STAR = 1, COON = 2, SCRIPT = 4, FACE = 8;    // plates a cell can show, from back to front, added together
   var W, H, dpr, cw, ch, cols, rows, narrow, upright, unit;
   var mask, live, shown, plates, grain;
-  var name, low, reach, word, solid, star, coats, faces, front, back, eyes, moon, look;
+  var name, low, reach, word, solid, star, coats, front, stare, walker, moon;
+  var pictures = {};
 
   // ── the name ──
   // Fills a shape at one pixel to the block, and reads back the blocks it covers.
@@ -183,135 +175,36 @@
   // little one hides behind the name, so only its head and paws are drawn.
   function typeSize(z, least, most) { return Math.round(Math.max(least, Math.min(most, z)) * 2) / 2; }
   function placeCoons() {
-    var s, big, small = null;
+    // One walks along the tops of the small letters, out from behind the R.
+    var w = name.wide * (upright ? 0.56 : 0.535), h = w * 319 / 560, ledge = name.top + name.high * 0.66, most = ledge - (upright ? 46 : 22);
+    if (h > most) { h = most; w = h * 560 / 319; }
+    walker = { pic: 'side', x: name.left + name.wide * 0.985 - w, y: ledge - h, w: w, h: h, type: typeSize(w / 95, 3.5, 7) };
+    // The other leans on the line under the picture, or over the words.
+    var base = H, tall;
     if (upright) {
-      var gap = low - name.top - name.high;
-      // The chin stays clear of the space kept round the words.
-      var chin = low - (narrow ? 58 : 112);
-      s = Math.min(W * 0.3, Math.max(24, (chin - name.top - name.high) / 1.6));
-      big = { x: W * 0.5, y: chin - s * 0.9, s: s, base: low + s * 0.3 };
-    } else {
-      s = Math.min(H * 0.235, W * 0.137);
-      big = { x: W - s * 1.78, y: H * 0.5, s: s, base: H };
-    }
-    // It sits in the gap over the small letters, beside the R.
-    var t = name.high * 0.235;
-    small = { x: name.left + name.wide * 0.69, y: name.top + name.high * 0.335, s: t, base: name.top + name.high * 0.565 };
-    // The size of the characters each is typed in.
-    big.type = typeSize(s / 18, 6, 12);
-    small.type = typeSize(t / 12.5, 4.5, 8.5);
-    back = big;
-    faces = [big, small];
-    moon = { x: big.x - s * 0.12, y: big.y - s * 0.2, r: s * 1.52 };
-    look = faces.map(function (f, n) { return { x: 0, y: 0, lid: 0, wait: 1.5 + n * 1.7, key: '' }; });
+      base = low - (narrow ? 42 : 78);
+      tall = Math.max(30, Math.min(base - name.top - name.high * 0.72, W * 0.68));
+    } else tall = Math.min(H * 0.585, W * 0.345);
+    w = tall * 730 / 506;
+    // Beside the title its whole face shows, and its back runs off the page.
+    var text = document.createRange(), left = W - w * 0.985;
+    text.selectNodeContents(title);
+    if (!upright) left = Math.max(left, Math.min(W - w * 0.76, text.getBoundingClientRect().right - hero.getBoundingClientRect().left + 88 - w * 0.06));
+    stare = { pic: 'front', x: upright ? W * 0.52 - w * 0.5 : left, y: base - tall, w: w, h: tall, type: typeSize(w / 105, 4.5, 9), lit: 0.7, wait: 3, key: '' };
+    stare.eyes = [[208 / 730, 267 / 506], [353 / 730, 251 / 506]].map(function (e) { return [stare.x + e[0] * w, stare.y + e[1] * tall]; });
+    // One moon behind them both.
+    moon = upright
+      ? { x: W * 0.5, y: stare.y + tall * 0.42, r: Math.min(W * 0.46, tall * 0.8) }
+      : { x: Math.min(W * 0.735, stare.x + w * 0.3), y: H * 0.42, r: Math.min(H * 0.37, W * 0.23) };
   }
 
-  // Closed shapes through points given as [x, y], rounded at every corner.
-  function round(p, pts) {
-    var n = pts.length;
-    p.beginPath();
-    for (var i = 0; i <= n; i++) {
-      var a = pts[i % n], b = pts[(i + 1) % n], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-      if (i) p.quadraticCurveTo(a[0], a[1], mx, my); else p.moveTo(mx, my);
-    }
-    p.fill();
-  }
-  function oval(p, x, y, rx, ry, turn) { p.beginPath(); p.ellipse(x, y, rx, ry, turn || 0, 0, Math.PI * 2); p.fill(); }
-  function both(f) { return function (p) { f(p); p.scale(-1, 1); f(p); }; }
-
-  // The parts of a head, from back to front, with the nose near 0, 0.3.
-  var HEAD = [
-    [FUR, both(function (p) { round(p, [[0.36, -0.6], [0.52, -1.02], [0.82, -1.14], [1.0, -0.9], [0.98, -0.5], [0.7, -0.3]]); })],
-    [WHITE, both(function (p) { round(p, [[0.46, -0.6], [0.58, -0.96], [0.8, -1.06], [0.93, -0.87], [0.9, -0.52], [0.7, -0.36]]); })],
-    [EAR, both(function (p) { round(p, [[0.5, -0.56], [0.62, -0.86], [0.78, -0.94], [0.86, -0.8], [0.84, -0.5], [0.66, -0.36]]); })],
-    [FUR, function (p) {
-      round(p, [[0, -0.98], [0.4, -0.93], [0.78, -0.56], [0.98, -0.16], [1.2, 0.16], [0.98, 0.34], [0.82, 0.56], [0.46, 0.72], [0.24, 0.92], [-0.24, 0.92], [-0.46, 0.72], [-0.82, 0.56], [-0.98, 0.34], [-1.2, 0.16], [-0.98, -0.16], [-0.78, -0.56], [-0.4, -0.93]]);
-    }],
-    [WHITE, both(function (p) { round(p, [[0.07, 0.1], [0.1, -0.24], [0.34, -0.44], [0.68, -0.4], [0.96, -0.1], [1.1, 0.14], [0.9, 0.1], [0.5, -0.1]]); })],
-    [WHITE, both(function (p) { round(p, [[0.1, 0.1], [0.5, 0.3], [0.94, 0.3], [0.84, 0.5], [0.46, 0.66], [0.1, 0.76]]); })],
-    [DARK, both(function (p) { round(p, [[0.1, 0.1], [0.16, -0.12], [0.36, -0.27], [0.62, -0.2], [0.88, 0.06], [1.04, 0.3], [0.84, 0.46], [0.58, 0.36], [0.38, 0.28], [0.2, 0.24]]); })],
-    [WHITE, function (p) { round(p, [[0, 0.08], [0.2, 0.16], [0.34, 0.4], [0.34, 0.66], [0.16, 0.84], [-0.16, 0.84], [-0.34, 0.66], [-0.34, 0.4], [-0.2, 0.16]]); }],
-    [DARK, function (p) { round(p, [[0, -0.98], [0.13, -0.5], [0.07, -0.2], [0.1, 0.1], [0.13, 0.32], [-0.13, 0.32], [-0.1, 0.1], [-0.07, -0.2], [-0.13, -0.5]]); }],
-    [NOSE, function (p) { round(p, [[0, 0.24], [0.17, 0.25], [0.2, 0.36], [0.07, 0.49], [-0.07, 0.49], [-0.2, 0.36], [-0.17, 0.25]]); }],
-    [NOSE, function (p) {
-      p.lineWidth = 0.032;
-      p.lineCap = 'round';
-      p.beginPath();
-      p.moveTo(0, 0.46);
-      p.lineTo(0, 0.58);
-      p.moveTo(-0.24, 0.57);
-      p.quadraticCurveTo(-0.12, 0.7, 0, 0.58);
-      p.quadraticCurveTo(0.12, 0.7, 0.24, 0.57);
-      p.stroke();
-    }]
-  ];
-
-  function paws(y) {
-    return both(function (p) {
-      oval(p, 0.44, y - 0.12, 0.2, 0.15);
-      for (var i = 0; i < 4; i++) oval(p, 0.3 + i * 0.095, y - 0.03 - (i === 0 || i === 3 ? 0.02 : 0), 0.05, 0.1, (1.5 - i) * 0.1);
-    });
+  function shade(t, k) {
+    for (var n = 1; n < TONES.length - 1 && t > TONES[n][0]; n++);
+    var a = TONES[n - 1], b = TONES[n], u = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0])));
+    return 'rgb(' + [1, 2, 3].map(function (c) { return Math.round((a[c] + (b[c] - a[c]) * u) * k); }) + ')';
   }
 
-  // Sets a list of parts in blocks: a contour and a dark ground. The coat is
-  // then typed over it, `size` high, in characters that get denser with the
-  // light and lean the way the hair lies.
-  function press(p, step, parts, seen) {
-    var nx = Math.ceil(W / step), ny = Math.ceil(H / step), part = new Uint8Array(nx * ny), size = new Float32Array(nx * ny), lie = new Float32Array(nx * ny);
-    var ink = PLATES[theme()], x, y, i;
-    parts.forEach(function (q) {
-      var on = raster(nx, ny, step, step, q.paint);
-      for (var i = 0; i < on.length; i++) {
-        if (!on[i]) continue;
-        part[i] = q.coat;
-        size[i] = q.size;
-        lie[i] = q.lie((i % nx + 0.5) * step, (Math.floor(i / nx) + 0.5) * step);
-        var c = Math.floor((i % nx + 0.5) * step / cw), r = Math.floor((Math.floor(i / nx) + 0.5) * step / ch);
-        if (c < cols && r < rows) seen[r * cols + c] = 1;
-      }
-    });
-    var trim = Math.max(1, Math.round((narrow ? 1.2 : 2) * dpr)) / dpr;
-    p.fillStyle = ink.rim;
-    for (y = 0, i = 0; y < ny; y++) {
-      for (x = 0; x < nx; x++, i++) {
-        if (!part[i] || (x && y && x < nx - 1 && y < ny - 1 && part[i - 1] && part[i + 1] && part[i - nx] && part[i + nx])) continue;
-        p.fillRect(x * step - trim, y * step - trim, step + trim * 2, step + trim * 2);
-        for (var v = Math.floor((y * step - trim) / ch); v <= (y * step + step + trim - 0.01) / ch; v++) {
-          for (var q = Math.floor((x * step - trim) / cw); q <= (x * step + step + trim - 0.01) / cw; q++) {
-            if (v >= 0 && q >= 0 && v < rows && q < cols && !seen[v * cols + q]) seen[v * cols + q] = 1;
-          }
-        }
-      }
-    }
-    for (y = 0, i = 0; y < ny; y++) {
-      for (x = 0; x < nx; x++, i++) {
-        if (!part[i]) continue;
-        p.fillStyle = COAT[part[i]][0];
-        p.fillRect(x * step, y * step, step, step);
-      }
-    }
-    var sizes = parts.map(function (q) { return q.size; }).filter(function (v, i, all) { return all.indexOf(v) === i; });
-    sizes.forEach(function (z) {
-      var gw = z * 0.6, gh = z * 0.9;
-      setType(p, z);
-      for (var v = 0; v * gh < H; v++) {
-        for (var u = 0; u * gw < W; u++) {
-          var px = (u + 0.5) * gw, py = (v + 0.5) * gh, k = Math.floor(py / step) * nx + Math.floor(px / step);
-          if (px >= W || py >= H || !part[k] || size[k] !== z) continue;
-          // Locks of the coat catch the light together, more so from above.
-          var coat = COAT[part[k]], a = lie[k] + (noise(px / 26, py / 26, 132) - 0.5) * 0.7, h = hash(u, v, 137);
-          var lock = noise((px * Math.cos(a) + py * Math.sin(a)) / (z * 2.6), (py * Math.cos(a) - px * Math.sin(a)) / (z * 0.95), 136);
-          var tone = Math.max(0, Math.min(0.999, coat[4] + (lock - 0.5) * 0.7 + (h - 0.5) * 0.2 - Math.sin(lie[k]) * 0.07));
-          var shade = coat[tone < coat[4] - 0.12 ? 1 : tone < coat[4] + 0.12 ? 2 : 3];
-          var hair = tone > 0.22 && tone < 0.62 && h < 0.62;
-          strike(p, hair ? '-\\|/'.charAt(((Math.round(a / (Math.PI / 4)) % 4) + 4) % 4) : RAMP.charAt(Math.floor(tone * RAMP.length)), px, py + z * 0.32, shade);
-        }
-      }
-    });
-  }
-
-  // Characters from sparse to dense.
-  var RAMP = '.:;~=+*oxa%&8#@';
+  var RAMP = " .':-~=+*oxa%&8#@";
   function setType(p, z) {
     p.font = z + 'px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
     p.textAlign = 'center';
@@ -323,145 +216,126 @@
     p.strokeText(c, x, y);    // pressed a little harder than the regular weight
   }
 
-  function headParts(f) {
-    return HEAD.map(function (h) {
-      return {
-        coat: h[0], size: f.type,
-        paint: function (p) { p.translate(f.x, f.y); p.scale(f.s, f.s); h[1](p); },
-        lie: function (x, y) { return Math.atan2(y - f.y - f.s * 0.18, x - f.x); }
-      };
-    });
-  }
-  function pawParts(f) {
-    return { coat: DARK, size: f.type, paint: function (p) { p.translate(f.x, f.base); p.scale(f.s, f.s); paws(0)(p); }, lie: function () { return Math.PI / 2; } };
+  // Types a photograph out in characters. Each stands for two by two samples:
+  // how light they are picks its weight, and a sharp change across them picks a
+  // stroke that lies the same way, as fur and whiskers do.
+  function typePicture(p, f, seen) {
+    var pic = pictures[f.pic], z = f.type, gw = z * 0.6, gh = z * 0.9;
+    if (!pic) return;
+    var nx = Math.floor(f.w / gw), ny = Math.floor(f.h / gh), c = document.createElement('canvas');
+    if (nx < 1 || ny < 1) return;
+    c.width = nx * 2;
+    c.height = ny * 2;
+    var q = c.getContext('2d', { willReadFrequently: true });
+    q.imageSmoothingQuality = 'high';
+    q.drawImage(pic, 0, 0, c.width, c.height);
+    var d;
+    try { d = q.getImageData(0, 0, c.width, c.height).data; } catch (e) { return; }
+    function at(x, y) { return (y * c.width + x) * 4; }
+    var top = f.y + f.h - ny * gh, area = gw * gh / (cw * ch), sum = new Float32Array(cols * rows);
+    setType(p, z);
+    for (var y = 0; y < ny; y++) {
+      for (var x = 0; x < nx; x++) {
+        var k = [at(x * 2, y * 2), at(x * 2 + 1, y * 2), at(x * 2, y * 2 + 1), at(x * 2 + 1, y * 2 + 1)];
+        var cover = (d[k[0] + 3] + d[k[1] + 3] + d[k[2] + 3] + d[k[3] + 3]) / 1020;
+        if (cover < 0.3) continue;
+        var v = k.map(function (i) { return d[i] / 255; }), t = (v[0] + v[1] + v[2] + v[3]) / 4;
+        var px = f.x + x * gw, py = top + y * gh;
+        if (cover > 0.55) {
+          p.fillStyle = shade(t, 0.5);
+          p.fillRect(px, py, gw + 0.3, gh + 0.3);
+        }
+        var across = Math.abs(v[0] + v[1] - v[2] - v[3]) / 2, along = Math.abs(v[0] + v[2] - v[1] - v[3]) / 2, slant = (v[1] + v[2] - v[0] - v[3]) / 2;
+        var most = Math.max(across, along, Math.abs(slant)), char;
+        if (most > 0.13 && t < 0.8) char = most === Math.abs(slant) ? (slant > 0 ? '/' : '\\') : most === across ? '-' : '|';
+        else char = RAMP.charAt(Math.min(RAMP.length - 1, Math.floor((t * 1.05 + (hash(x, y, 131) - 0.5) * 0.1) * RAMP.length)));
+        if (char && char !== ' ') strike(p, char, px + gw / 2, py + gh * 0.82, shade(Math.min(1, t * 1.12 + 0.07 + most * 0.35), 1));
+        var i = Math.floor((py + gh / 2) / ch) * cols + Math.floor((px + gw / 2) / cw);
+        if (px >= 0 && py >= 0 && px < W && py < H && i < sum.length) sum[i] += area * (cover > 0.55 ? 1 : 0.2);
+      }
+    }
+    // 2 where it fills the cell, 1 where some of the sky shows, and round the edge.
+    for (var j = 0; j < sum.length; j++) {
+      if (!sum[j]) continue;
+      seen[j] = sum[j] > 0.5 ? 2 : Math.max(seen[j], 1);
+      if (j % cols && !seen[j - 1]) seen[j - 1] = 1;
+      if ((j + 1) % cols && !seen[j + 1]) seen[j + 1] = 1;
+      if (j >= cols && !seen[j - cols]) seen[j - cols] = 1;
+      if (j + cols < sum.length && !seen[j + cols]) seen[j + cols] = 1;
+    }
   }
 
   function printCoons() {
-    var f = back, s = f.s, p = plate(), parts = [], step = Math.max(2, Math.round((narrow ? 2.4 : 4) * dpr)) / dpr;
+    var p = plate();
     coats = new Uint8Array(cols * rows);
-    // The tail curls up beside it, in rings.
-    var end = f.base, tail = upright
-      ? [[f.x + s * 0.7, end], [f.x + s * 1.9, end], [f.x + s * 1.5, f.y + s * 0.2], [f.x + s * 1.42, f.y - s * 0.75]]
-      : [[f.x + s * 0.7, end + s * 0.05], [f.x + s * 1.85, end + s * 0.1], [f.x + s * 1.35, f.y + s * 0.35], [f.x + s * 1.5, f.y - s * 0.85]];
-    function along(t) {
-      var u = 1 - t, k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t], x = 0, y = 0;
-      for (var j = 0; j < 4; j++) { x += k[j] * tail[j][0]; y += k[j] * tail[j][1]; }
-      return [x, y];
-    }
-    var RINGS = 11;
-    for (var n = 0; n < RINGS; n++) {
-      (function (n) {
-        var a = along(n / RINGS), b = along((n + 1) / RINGS), way = Math.atan2(b[1] - a[1], b[0] - a[0]);
-        parts.push({
-          coat: n % 2 ? RING : DARK, size: f.type,
-          paint: function (p) {
-            for (var i = 0; i <= 14; i++) {
-              var t = (n + i / 14) / RINGS, q = along(t);
-              oval(p, q[0], q[1], s * 0.235 * Math.pow(Math.sin(Math.PI * (0.16 + 0.8 * t)), 0.45), s * 0.235 * Math.pow(Math.sin(Math.PI * (0.16 + 0.8 * t)), 0.45));
-            }
-          },
-          lie: function (x, y) { return way + ((x - a[0]) * -Math.sin(way) + (y - a[1]) * Math.cos(way)) / s * 1.6; }
-        });
-      })(n);
-    }
-    // A hunched back, a paler chest, and the front legs.
-    var top = f.y + s * 0.1, tall = end - top;
-    function down(x, y) { return Math.PI / 2 + Math.max(-0.9, Math.min(0.9, -(x - f.x) / s * 0.75)); }
-    function body(coat, pts) {
-      parts.push({ coat: coat, size: f.type, lie: down, paint: function (p) { round(p, pts.map(function (q) { return [f.x + q[0] * s, top + q[1] * tall]; })); } });
-    }
-    body(BACK, [[0, -0.1], [0.75, 0], [1.0, 0.45], [1.14, 0.9], [1.1, 1.25], [-1.1, 1.25], [-1.14, 0.9], [-1.0, 0.45], [-0.75, 0]]);
-    body(FUR, [[0, 0.1], [0.7, 0.3], [0.86, 0.75], [0.8, 1.25], [-0.8, 1.25], [-0.86, 0.75], [-0.7, 0.3]]);
-    body(RING, [[0, 0.3], [0.34, 0.45], [0.3, 0.85], [0.12, 1.2], [-0.12, 1.2], [-0.3, 0.85], [-0.34, 0.45]]);
-    parts = parts.concat(headParts(f), headParts(faces[1]));
-    press(p, step, parts, coats);
-    return p.canvas;
-  }
-
-  // What lies over the name: the paws, and the faces, which move.
-  function printFronts() {
-    var p = plate(), step = Math.max(2, Math.round((narrow ? 1.6 : 2.4) * dpr)) / dpr;
+    typePicture(p, walker, coats);
+    // The one in front hides the one behind.
+    var over = plate();
+    typePicture(over, stare, coats);
+    p.drawImage(over.canvas, 0, 0, W, H);
+    // The walker's feet come down over the letters, but its tail is behind the R.
     front = new Uint8Array(cols * rows);
-    press(p, step, upright ? [pawParts(faces[1])] : faces.map(pawParts), front);
-    eyes = p;
-    faces.forEach(function (f, n) {
-      look[n].key = '';
-      f.cells = [];
-      for (var y = Math.floor((f.y - f.s * 0.24) / ch); y <= (f.y + f.s * 0.26) / ch; y++) {
-        for (var x = Math.floor((f.x - f.s * 0.6) / cw); x <= (f.x + f.s * 0.6) / cw; x++) {
-          var i = y * cols + x;
-          // Letters stay in front of the little one.
-          if (x < 0 || y < 0 || x >= cols || y >= rows || front[i] || (n && word[i])) continue;
-          front[i] = 1;
-          f.cells.push(i);
-        }
-      }
-    });
+    var clear = name.left + name.wide * 0.47;
+    for (var i = 0; i < coats.length; i++) {
+      var x = (i % cols + 0.5) * cw, y = (Math.floor(i / cols) + 0.5) * ch;
+      if (coats[i] && x > clear && x < walker.x + walker.w && y > walker.y && y < walker.y + walker.h) front[i] = 1;
+    }
+    stare.key = '';
     return p.canvas;
   }
 
-  function drawFaces() {
-    faces.forEach(function (f, n) {
-      var l = look[n], s = f.s, qx = Math.round(l.x * 12) / 12, qy = Math.round(l.y * 12) / 12, lid = Math.round(l.lid * 5) / 5;
-      var key = qx + ',' + qy + ',' + lid;
-      if (key === l.key || !f.cells.length) return;
-      l.key = key;
-      f.cells.forEach(function (i) {
-        eyes.clearRect(i % cols * cw, Math.floor(i / cols) * ch, cw, ch);
-        shown[i] = -1;
-      });
-      [-1, 1].forEach(function (side) {
-        var x = f.x + side * s * 0.39, y = f.y + s * 0.03, r = s * (n ? 0.14 : 0.15);
-        eyes.fillStyle = '#050408';
-        oval(eyes, x, y, r * 1.22, r * 1.16);
-        eyes.fillStyle = '#a85f08';
-        oval(eyes, x, y, r, r * Math.max(0.06, 1 - lid));
-        eyes.fillStyle = '#050408';
-        if (lid < 0.5) oval(eyes, x + qx * r * 0.36, y + qy * r * 0.32, r * 0.6, r * 0.62);
-        // Eyes are typed too, a little finer: pupil, iris and two glints.
-        var z = f.type * 0.8, gw = z * 0.6, gh = z * 0.9, open = Math.max(0.1, 1 - lid);
-        setType(eyes, z);
-        for (var v = -Math.ceil(r / gh); v <= r / gh; v++) {
-          for (var u = -Math.ceil(r / gw); u <= r / gw; u++) {
-            var ex = u * gw / r, ey = v * gh / r, c;
-            if (ex * ex + ey * ey / (open * open) > 1.02) continue;
-            var color;
-            var pupil = Math.hypot(ex - qx * 0.36, ey - qy * 0.32), glint = Math.hypot(ex - qx * 0.3 + 0.26, ey - qy * 0.26 + 0.3);
-            if (glint < 0.24) { color = '#ffffff'; c = '@'; }
-            else if (Math.hypot(ex - qx * 0.3 - 0.24, ey - qy * 0.26 - 0.24) < 0.11) { color = '#ffffff'; c = '*'; }
-            else if (pupil < 0.6) { color = '#3a3358'; c = '.'; }
-            else { color = ey > 0.3 ? '#ffe27a' : '#ffab1a'; c = pupil < 0.78 ? '0' : '@'; }
-            strike(eyes, c, x + u * gw, y + v * gh + z * 0.32, color);
-          }
-        }
-      });
-    });
-  }
-
-  // The eyes follow the pointer, or wander, and blink now and then.
+  // Its eyes catch the light: brighter as the pointer comes near, and out for
+  // a moment when it blinks.
   function watch(dt) {
-    faces.forEach(function (f, n) {
-      var l = look[n], tx, ty;
-      if (pointer.on) {
-        var dx = pointer.x - f.x, dy = pointer.y - f.y, d = Math.hypot(dx, dy) + f.s * 0.8;
-        tx = dx / d;
-        ty = dy / d;
-      } else {
-        tx = (noise(time * 0.35, n * 9.5, 141) - 0.5) * 2.2;
-        ty = (noise(time * 0.3, n * 7.5, 142) - 0.4) * 1.4;
+    var to = 0.78 + 0.16 * Math.sin(time * 0.7);
+    if (pointer.on) to = Math.max(0.6, 1.15 - Math.hypot(pointer.x - stare.eyes[0][0], pointer.y - stare.eyes[0][1]) / (W * 0.8));
+    stare.wait -= dt;
+    if (stare.wait < 0) to = 0;
+    if (stare.wait < -0.2) stare.wait = 3 + 5 * Math.random();
+    stare.lit += (Math.min(1, to) - stare.lit) * (1 - Math.exp(-dt * (to ? 9 : 40)));
+  }
+  function wakeEyes() {
+    var lit = Math.round(stare.lit * 12) / 12, r = stare.w * 0.03;
+    if (lit === stare.key) return false;
+    stare.key = lit;
+    stare.eyes.forEach(function (e) {
+      for (var y = Math.floor((e[1] - r) / ch); y <= (e[1] + r) / ch; y++) {
+        for (var x = Math.floor((e[0] - r) / cw); x <= (e[0] + r) / cw; x++) {
+          if (x >= 0 && y >= 0 && x < cols && y < rows) shown[y * cols + x] = -1;
+        }
       }
-      var k = 1 - Math.exp(-dt * 7);
-      l.x += (Math.max(-1, Math.min(1, tx)) - l.x) * k;
-      l.y += (Math.max(-1, Math.min(1, ty)) - l.y) * k;
-      l.wait -= dt;
-      l.lid = l.wait < 0 ? Math.max(0, 1 - Math.abs(l.wait + 0.14) / 0.14) : 0;
-      if (l.wait < -0.28) l.wait = 2 + 4 * Math.random();
     });
+    return true;
+  }
+  function drawEyes() {
+    if (!pictures.front) return;
+    var r = stare.w * 0.0165, z = stare.type * 0.8, gw = z * 0.6, gh = z * 0.8, lit = stare.key;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    setType(ctx, z);
+    stare.eyes.forEach(function (e) {
+      var glow = ctx.createRadialGradient(e[0], e[1], 0, e[0], e[1], r * 1.25);
+      glow.addColorStop(0, '#ffc24a');
+      glow.addColorStop(0.55, '#c9740f');
+      glow.addColorStop(1, 'rgba(120, 60, 0, 0)');
+      ctx.globalAlpha = lit * 0.9;
+      ctx.fillStyle = glow;
+      ctx.fillRect(e[0] - r * 1.25, e[1] - r * 1.25, r * 2.5, r * 2.5);
+      for (var v = -4; v <= 4; v++) {
+        for (var u = -6; u <= 6; u++) {
+          var d = Math.hypot(u * gw, v * gh) / r;
+          if (d > 1) continue;
+          ctx.globalAlpha = lit * (1 - d * 0.55);
+          strike(ctx, d < 0.5 ? '@' : 'o', e[0] + u * gw, e[1] + v * gh + z * 0.32, d < 0.5 ? '#fff6d0' : '#ffc040');
+        }
+      }
+      ctx.globalAlpha = 1;
+    });
+    ctx.restore();
   }
 
   // Across and down the page, then size and turn.
-  var STARS = [[0.025, 0.1, 15, 0.2], [0.028, 0.5, 20, -0.25], [0.36, 0.06, 17, 0.5], [0.4, 0.17, 27, 0.12], [0.5, 0.06, 13, -0.4], [0.585, 0.15, 20, 0.35],
-    [0.65, 0.06, 26, -0.15], [0.72, 0.12, 14, 0.3], [0.9, 0.17, 18, 0.1], [0.965, 0.2, 28, 0.22], [0.97, 0.38, 14, -0.3], [0.61, 0.74, 24, -0.1], [0.56, 0.92, 15, 0.3], [0.16, 0.4, 12, 0.2]];
+  var STARS = [[0.03, 0.09, 15, 0.2], [0.345, 0.07, 13, 0.5], [0.962, 0.2, 26, 0.22], [0.915, 0.34, 13, -0.3], [0.025, 0.52, 20, -0.25], [0.56, 0.9, 15, 0.3]];
 
   // Paper stars, each cut a little unevenly. One is left out where the words or
   // the name would cut into it.
@@ -568,7 +442,7 @@
           // Seas on the moon are mesh, and letters run across the plains.
           var sea = noise(x / 13, y / 5.4, 71) * 0.7 + noise(x / 4.5, y / 2, 72) * 0.3;
           g.set(i, DISC, sea > 0.66 ? MOON2 : MOON, sea > 0.56 && sea < 0.7 ? MESH : 0, sea > 0.66 ? MOON : MOON2);
-          if (sea < 0.42 && noise(x / 5, y * 5.3, 43) > 0.45) g.type(i, letter(x, y, 41), TYPE);
+          if (sea < 0.42 && noise(x / 5, y * 5.3, 43) > 0.56) g.type(i, letter(x, y, 41), TYPE);
         } else if (r > 0) {
           var v = r * 0.6 + (noise(x / 22 + time * 0.025, y / 7.5, 73) - 0.5) * 0.9 + (noise(x / 7 + time * 0.04, y / 2.7, 74) - 0.5) * 0.4;
           if (v > 0.24) g.set(i, v < 0.45 ? AIR : AIR2, v < 0.32 ? 0 : v < 0.45 ? GLOW : GLOW2, v < 0.36 || v > 0.6 ? MESH : 0, v < 0.36 ? GLOW2 : GLOW);
@@ -581,7 +455,7 @@
         if (coats[i]) {
           g.plate[i] |= COON;
           g.ch[i] = 0;
-          g.tex[i] = 0;
+          if (coats[i] > 1) g.tex[i] = 0;
         }
         if (word[i]) {
           g.plate[i] |= SCRIPT;
@@ -636,7 +510,7 @@
   function draw() {
     var g = live;
     compose(g);
-    drawFaces();
+    var woke = wakeEyes();
     var w = Math.round(cw * dpr), h = Math.round(ch * dpr), s = Math.max(1, Math.round((narrow ? 1 : 1.3) * dpr));
     for (var y = 0, i = 0; y < rows; y++) {
       for (var x = 0; x < cols; x++, i++) {
@@ -675,6 +549,7 @@
         ctx.drawImage(grain, x % GX * w, y % GY * h, w, h, X, Y, w, h);
       }
     }
+    if (woke) drawEyes();
     canvas.classList.add('is-on');
   }
 
@@ -686,7 +561,7 @@
     plates = {};
     plates[SCRIPT] = printName();
     plates[COON] = printCoons();
-    plates[FACE] = printFronts();
+    plates[FACE] = plates[COON];
     plates[STAR] = cutStars();
     grain = paper();
     // The name is never torn, and nor are the raccoons in front of it.
@@ -768,6 +643,17 @@
   }
 
   // The characters and the title need their fonts before anything is measured.
+  // Two photographs, cut out and in greys (Jon Rawlinson and Jean, CC BY 2.0;
+  // credited at the foot of the page). Without them the rest still draws.
+  function picture(key, src) {
+    return new Promise(function (done) {
+      var im = new Image();
+      im.onload = function () { pictures[key] = im; done(); };
+      im.onerror = done;
+      im.src = src;
+    });
+  }
+
   function start() {
     relayout();
     if ('ResizeObserver' in window) new ResizeObserver(function () {
@@ -776,6 +662,6 @@
     else window.addEventListener('resize', relayout);
   }
   if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('12px "IBM Plex Mono"'), document.fonts.load('12px "IBM Plex Sans"', '√'), document.fonts.ready]).then(start, start);
-  } else start();
+    Promise.all([picture('front', 'images/raccoon-front.webp?v=1'), picture('side', 'images/raccoon-side.webp?v=1'), document.fonts.load('12px "IBM Plex Mono"'), document.fonts.load('12px "IBM Plex Sans"', '√'), document.fonts.ready]).then(start, start);
+  } else Promise.all([picture('front', 'images/raccoon-front.webp?v=1'), picture('side', 'images/raccoon-side.webp?v=1')]).then(start);
 })();
