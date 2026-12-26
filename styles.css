@@ -473,7 +473,14 @@ a:focus-visible {
 .project-shots {
   display: grid;
   gap: 12px;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
+}
+
+.project-shots figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-soft);
 }
 
 .project-shots img {
