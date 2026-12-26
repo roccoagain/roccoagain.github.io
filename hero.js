@@ -1,9 +1,9 @@
-// Hero background: raccoons in front of a big moon, with "Rocco" in pink
+// Hero background: raccoons in front of a big moon, with "Rocco" in cyan
 // cursive. It is made like a print: blocks, chain mesh, contour lines and runs
 // of letters set in character cells, and cut-paper stars, on grainy paper. The
 // raccoons are photographs typed out in smaller characters: one walks along the
 // letters, and one leans on the line below, its eyes catching the light. Light
-// mode is pink paper and dark mode is black. The animation pauses off screen or in a hidden
+// mode is cyan paper and dark mode is black. The animation pauses off screen or in a hidden
 // tab, and holds a single frame when the visitor prefers reduced motion.
 (function () {
   var hero = document.querySelector('.hero');
@@ -18,15 +18,15 @@
   var PALE = 1, TYPE = 2, GLOW = 3, GLOW2 = 4, LINE = 5, LINE2 = 6, MOON = 7, MOON2 = 8, COLD = 9;
   var COLORS = {
     //      pale       type       glow       glow2      line       line2      moon       moon2      cold
-    dark: ['#ffe3ef', '#8a0f4c', '#23071a', '#3a0b2a', '#fff0f6', '#ff6fb1', '#ffb0d0', '#ff7db6', '#ff4fa0'],
-    light: ['#1a0a12', '#7a0d44', '#ffc9df', '#ffb5d3', '#1a0a12', '#e0207c', '#ff9cc6', '#ff6bac', '#c2136a']
+    dark: ['#dffaff', '#00596a', '#04191f', '#072b35', '#effdff', '#4adcf0', '#a4eff9', '#4fd8ea', '#1fcfe8'],
+    light: ['#08161a', '#00505f', '#bdf3fa', '#a4edf7', '#08161a', '#00a5bd', '#8beef9', '#45d6ea', '#008499']
   };
   var PLATES = {
-    dark: { star: '#ffd3e5', word: '#ff2389', word2: '#e50f73', edge: '#ffe0ec', fleck: 255 },
-    light: { star: '#1a0a12', word: '#ff2389', word2: '#e50f73', edge: '#1a0a12', fleck: 120 }
+    dark: { star: '#cff8ff', word: '#00cfe8', word2: '#00b0c8', edge: '#dcfaff', fleck: 255 },
+    light: { star: '#08161a', word: '#00cfe8', word2: '#00b0c8', edge: '#08161a', fleck: 120 }
   };
   // The raccoons run from shadow to light through these.
-  var TONES = [[0, 7, 4, 7], [0.2, 48, 32, 43], [0.42, 112, 92, 104], [0.62, 180, 158, 170], [0.82, 246, 218, 231], [1, 255, 248, 251]];
+  var TONES = [[0, 4, 6, 7], [0.2, 32, 44, 48], [0.42, 92, 108, 112], [0.62, 158, 176, 180], [0.82, 218, 242, 246], [1, 248, 254, 255]];
 
   // Zones, from back to front. The one in front draws the contour between two.
   var AIR = 1, AIR2 = 2, DISC = 3;
@@ -309,9 +309,9 @@
     setType(ctx, z);
     stare.eyes.forEach(function (e) {
       var glow = ctx.createRadialGradient(e[0], e[1], 0, e[0], e[1], r * 1.25);
-      glow.addColorStop(0, '#ff6fb1');
-      glow.addColorStop(0.55, '#e50f73');
-      glow.addColorStop(1, 'rgba(120, 0, 60, 0)');
+      glow.addColorStop(0, '#4adcf0');
+      glow.addColorStop(0.55, '#00b0c8');
+      glow.addColorStop(1, 'rgba(0, 80, 95, 0)');
       ctx.globalAlpha = lit * 0.9;
       ctx.fillStyle = glow;
       ctx.fillRect(e[0] - r * 1.25, e[1] - r * 1.25, r * 2.5, r * 2.5);
@@ -320,7 +320,7 @@
           var d = Math.hypot(u * gw, v * gh) / r;
           if (d > 1) continue;
           ctx.globalAlpha = lit * (1 - d * 0.55);
-          strike(ctx, d < 0.5 ? '@' : 'o', e[0] + u * gw, e[1] + v * gh + z * 0.32, d < 0.5 ? '#ffffff' : '#ff9ccb');
+          strike(ctx, d < 0.5 ? '@' : 'o', e[0] + u * gw, e[1] + v * gh + z * 0.32, d < 0.5 ? '#ffffff' : '#8beef9');
         }
       }
       ctx.globalAlpha = 1;

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#00cfe8"/>
+  <!-- ears -->
+  <path d="M8 9q11-1 18 8L12 32Q6 20 8 9ZM56 9q-11-1-18 8l14 15q6-12 4-23Z" fill="#08161a"/>
+  <path d="M13 14q6 0 9 5l-8 8q-2-7-1-13ZM51 14q-6 0-9 5l8 8q2-7 1-13Z" fill="#dff6fa"/>
+  <!-- head, brows, mask, muzzle -->
+  <path d="M32 13c13 0 21 8 23 18l4 7-9 8c-5 7-11 11-18 11s-13-4-18-11l-9-8 4-7c2-10 10-18 23-18Z" fill="#6f8388"/>
+  <path d="M28 25C20 21 11 26 7 37l10 7 15-7 15 7 10-7C53 26 44 21 36 25l-4 8Z" fill="#f4fdff"/>
+  <path d="M29 31c-8-3-16 1-20 8 4 7 14 9 20 3ZM35 31c8-3 16 1 20 8-4 7-14 9-20 3Z" fill="#08161a"/>
+  <path d="M32 37c5 4 11 7 11 11 0 5-6 8-11 8s-11-3-11-8c0-4 6-7 11-11Z" fill="#f4fdff"/>
+  <!-- eyes and nose -->
+  <circle cx="21.5" cy="37" r="3.6" fill="#00cfe8"/>
+  <circle cx="42.5" cy="37" r="3.6" fill="#00cfe8"/>
+  <ellipse cx="32" cy="46.5" rx="5" ry="3.800" fill="#08161a"/>
+</svg>

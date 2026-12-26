@@ -31,9 +31,9 @@
   color-scheme: light dark;
 
   /* The page follows the system theme: white in light mode, black in dark mode.
-     Boxes, lines and text stay neutral. Pink is for the hero, links and activity. */
+     Boxes, lines and text stay neutral. Cyan is for the hero, links and activity. */
   --paper: #fff;
-  --hero-paper: #ffe1ed;
+  --hero-paper: #dcf8fc;
   --paper-line: #e5e5e7;
   --line-strong: #cbcbcf;
   --card: #fff;
@@ -41,14 +41,14 @@
   --text: #18181a;
   --text-soft: #56565b;
   --text-faint: #6f6f75;
-  --slate: #b80f62;
-  --select: rgba(255, 35, 137, 0.22);
+  --slate: #00707f;
+  --select: rgba(0, 200, 225, 0.22);
   --print-shadow: 0 3px 8px #28251d14, 0 16px 30px #28251d17;
   --cell-0: rgba(24, 24, 26, 0.06);
-  --cell-1: #ffb8d6;
-  --cell-2: #ff7db6;
-  --cell-3: #f02a86;
-  --cell-4: #a80c58;
+  --cell-1: #a5ecf5;
+  --cell-2: #4fd8ea;
+  --cell-3: #00a5bd;
+  --cell-4: #00616f;
 
   --strip: 60px;
   --bar: 56px;
@@ -72,14 +72,14 @@
     --text: #f4f4f5;
     --text-soft: #b0b0b5;
     --text-faint: #8f8f95;
-    --slate: #ff7db6;
-    --select: rgba(255, 35, 137, 0.4);
+    --slate: #4fd8ea;
+    --select: rgba(0, 200, 225, 0.4);
     --print-shadow: 0 3px 8px #0006, 0 16px 30px #0008;
     --cell-0: rgba(255, 255, 255, 0.08);
-    --cell-1: #4a1230;
-    --cell-2: #8f1a56;
-    --cell-3: #e0207c;
-    --cell-4: #ff9cc6;
+    --cell-1: #0a3841;
+    --cell-2: #0b6675;
+    --cell-3: #00a5bd;
+    --cell-4: #8beef9;
   }
 }
 
