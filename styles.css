@@ -32,6 +32,7 @@
 
   /* The page follows the system theme: white in light mode, black in dark mode. */
   --paper: #fff;
+  --hero-paper: #fff3dc;
   --paper-line: #e3e5e8;
   --line-strong: #c9ced6;
   --card: #fff;
@@ -66,6 +67,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #000;
+    --hero-paper: #000;
     --paper-line: #26282d;
     --line-strong: #3a3d44;
     --card: #131417;
@@ -202,7 +204,7 @@ a:focus-visible {
   align-items: center;
   padding: calc(var(--bar) + 80px) var(--gutter) calc(var(--strip) + 80px);
   color: var(--text);
-  background: var(--paper);
+  background: var(--hero-paper);
   overflow: hidden;
 }
 
