@@ -1,18 +1,16 @@
-// Hero background: raccoons in front of a big moon, with "Rocco" in red
+// Hero background: raccoons in front of a big moon, with "Rocco" in pink
 // cursive. It is made like a print: blocks, chain mesh, contour lines and runs
 // of letters set in character cells, and cut-paper stars, on grainy paper. The
 // raccoons are photographs typed out in smaller characters: one walks along the
 // letters, and one leans on the line below, its eyes catching the light. Light
-// mode is cream paper and dark mode is black. The animation pauses off screen or in a hidden
+// mode is pink paper and dark mode is black. The animation pauses off screen or in a hidden
 // tab, and holds a single frame when the visitor prefers reduced motion.
 (function () {
   var hero = document.querySelector('.hero');
   var canvas = document.querySelector('.hero-scene');
-  var title = document.querySelector('.title');
-  var index = document.querySelector('.index');
   var strip = document.querySelector('.strip');
   var ctx = canvas && canvas.getContext && canvas.getContext('2d');
-  if (!hero || !ctx || !title || !index || !strip) return;
+  if (!hero || !ctx || !strip) return;
 
   var FPS = 15;
 
@@ -20,15 +18,15 @@
   var PALE = 1, TYPE = 2, GLOW = 3, GLOW2 = 4, LINE = 5, LINE2 = 6, MOON = 7, MOON2 = 8, COLD = 9;
   var COLORS = {
     //      pale       type       glow       glow2      line       line2      moon       moon2      cold
-    dark: ['#fff0d8', '#5a2a08', '#151b4a', '#2b1a58', '#ffe02e', '#7d9bff', '#ffb52e', '#f0861c', '#3f63ff'],
-    light: ['#2a2326', '#7a3a0c', '#cfdcff', '#e3cdf0', '#ffd400', '#2444ff', '#ffb52e', '#f58a1f', '#2444ff']
+    dark: ['#ffe3ef', '#8a0f4c', '#23071a', '#3a0b2a', '#fff0f6', '#ff6fb1', '#ffb0d0', '#ff7db6', '#ff4fa0'],
+    light: ['#1a0a12', '#7a0d44', '#ffc9df', '#ffb5d3', '#1a0a12', '#e0207c', '#ff9cc6', '#ff6bac', '#c2136a']
   };
   var PLATES = {
-    dark: { star: '#ffd51a', word: '#ff1a3c', word2: '#e3122f', edge: '#ffe02e', fleck: 255 },
-    light: { star: '#ffc800', word: '#ff1a3c', word2: '#e3122f', edge: '#ffd400', fleck: 120 }
+    dark: { star: '#ffd3e5', word: '#ff2389', word2: '#e50f73', edge: '#ffe0ec', fleck: 255 },
+    light: { star: '#1a0a12', word: '#ff2389', word2: '#e50f73', edge: '#1a0a12', fleck: 120 }
   };
   // The raccoons run from shadow to light through these.
-  var TONES = [[0, 5, 5, 12], [0.2, 38, 36, 66], [0.42, 104, 96, 112], [0.62, 176, 160, 146], [0.82, 240, 222, 190], [1, 255, 252, 244]];
+  var TONES = [[0, 7, 4, 7], [0.2, 48, 32, 43], [0.42, 112, 92, 104], [0.62, 180, 158, 170], [0.82, 246, 218, 231], [1, 255, 248, 251]];
 
   // Zones, from back to front. The one in front draws the contour between two.
   var AIR = 1, AIR2 = 2, DISC = 3;
@@ -85,7 +83,7 @@
   var STAR = 1, COON = 2, SCRIPT = 4, FACE = 8;    // plates a cell can show, from back to front, added together
   var W, H, dpr, cw, ch, cols, rows, narrow, upright, unit;
   var mask, live, shown, plates, grain;
-  var name, low, reach, word, solid, star, coats, front, stare, walker, moon;
+  var name, reach, word, solid, star, coats, front, stare, walker, moon;
   var pictures = {};
 
   // ── the name ──
@@ -106,13 +104,15 @@
   // the left, top, right and bottom of the outline.
   var NAME = 'M894 42Q866 42 838 29Q811 16 787 -9Q752 -45 726 -96Q701 -146 683 -200Q665 -253 655 -298Q645 -342 641 -366Q604 -295 564 -226Q525 -156 464 -89Q406 -26 337 6Q268 39 194 39Q171 39 147 36Q81 28 50 -2Q19 -32 19 -66Q19 -103 52 -133Q85 -163 146 -163Q166 -163 189 -159Q212 -155 237 -146Q248 -142 248 -137Q248 -133 240 -133Q235 -133 232 -134Q199 -146 173 -146Q131 -146 109 -122Q87 -97 87 -68Q87 -40 111 -16Q135 8 185 8Q248 8 301 -22Q354 -51 400 -102Q446 -154 488 -220Q530 -285 570 -356Q637 -475 692 -572Q746 -670 807 -738Q780 -741 752 -742Q724 -743 695 -743Q632 -743 564 -736Q497 -730 434 -716Q349 -698 288 -662Q227 -627 192 -584Q156 -540 147 -496Q144 -480 144 -465Q144 -414 178 -386Q212 -358 256 -358Q284 -358 312 -370Q341 -381 364 -406Q383 -426 392 -444Q401 -461 402 -470Q403 -484 408 -484Q411 -484 414 -479Q416 -474 415 -469Q411 -446 401 -424Q391 -402 377 -387Q349 -358 313 -344Q277 -330 244 -330Q205 -330 170 -347Q136 -364 115 -396Q94 -429 94 -477Q94 -533 133 -592Q172 -650 250 -695Q329 -740 446 -757Q505 -765 560 -770Q616 -774 668 -774Q710 -774 750 -771Q790 -768 829 -763Q855 -790 864 -790Q871 -790 871 -779Q871 -775 870 -769Q869 -763 867 -757Q894 -753 920 -748Q945 -744 965 -738Q1044 -716 1080 -680Q1117 -645 1117 -604Q1117 -560 1078 -516Q1038 -472 966 -438Q895 -404 799 -388Q768 -383 744 -381Q721 -379 704 -378Q706 -368 713 -336Q720 -304 733 -260Q746 -217 766 -169Q787 -121 816 -78Q839 -44 863 -22Q887 0 914 0Q931 0 950 -9Q968 -18 988 -38Q1012 -62 1032 -92Q1052 -122 1066 -150Q1080 -177 1087 -193Q1093 -193 1096 -192Q1099 -191 1099 -184Q1095 -174 1085 -152Q1075 -131 1062 -104Q1048 -78 1032 -52Q1016 -26 1000 -8Q977 17 948 30Q920 42 894 42ZM662 -405Q691 -410 724 -412Q757 -414 789 -418Q841 -425 887 -446Q933 -466 968 -495Q1004 -524 1024 -556Q1044 -589 1044 -619Q1044 -687 953 -713Q935 -718 906 -723Q878 -728 855 -732Q807 -650 756 -571Q706 -492 662 -405ZM1147 0Q1106 0 1086 -30Q1067 -59 1067 -101Q1067 -140 1082 -182Q1098 -228 1126 -266Q1155 -304 1190 -328Q1224 -351 1258 -351Q1299 -351 1318 -323Q1338 -295 1338 -252Q1338 -222 1328 -189Q1318 -156 1301 -124Q1314 -111 1338 -111Q1366 -111 1386 -129Q1406 -147 1425 -193Q1437 -193 1437 -184Q1418 -138 1394 -116Q1369 -95 1331 -96Q1308 -96 1293 -109Q1265 -63 1226 -32Q1188 0 1147 0ZM1161 -22Q1184 -22 1207 -42Q1230 -61 1249 -86Q1268 -111 1276 -129Q1260 -158 1258 -172Q1255 -187 1255 -194Q1255 -213 1265 -223Q1275 -233 1285 -233Q1299 -233 1309 -221Q1311 -232 1312 -242Q1313 -251 1313 -260Q1313 -286 1304 -302Q1294 -319 1274 -319Q1253 -319 1230 -301Q1207 -283 1186 -253Q1166 -223 1151 -186Q1138 -155 1131 -128Q1124 -100 1124 -77Q1124 -52 1133 -37Q1142 -22 1161 -22ZM1511 4Q1456 4 1430 -25Q1403 -54 1403 -103Q1403 -126 1412 -156Q1421 -186 1436 -217Q1451 -248 1469 -272Q1498 -311 1533 -332Q1568 -354 1604 -354Q1642 -354 1658 -338Q1675 -321 1675 -299Q1675 -278 1665 -262Q1655 -245 1642 -235Q1630 -225 1621 -225Q1613 -225 1607 -231Q1615 -241 1624 -255Q1633 -269 1637 -282Q1641 -294 1641 -306Q1641 -332 1617 -332Q1588 -332 1560 -308Q1533 -284 1510 -246Q1488 -209 1474 -168Q1461 -126 1461 -91Q1461 -59 1474 -38Q1488 -17 1519 -17Q1560 -17 1591 -44Q1622 -70 1646 -110Q1670 -151 1688 -193Q1692 -193 1696 -192Q1700 -190 1700 -184Q1680 -134 1653 -91Q1626 -48 1592 -22Q1557 4 1511 4ZM1774 4Q1719 4 1692 -25Q1666 -54 1666 -103Q1666 -126 1675 -156Q1684 -186 1699 -217Q1714 -248 1732 -272Q1761 -311 1796 -332Q1831 -354 1867 -354Q1905 -354 1922 -338Q1938 -321 1938 -299Q1938 -278 1928 -262Q1918 -245 1906 -235Q1893 -225 1884 -225Q1876 -225 1870 -231Q1878 -241 1887 -255Q1896 -269 1900 -282Q1904 -294 1904 -306Q1904 -332 1880 -332Q1851 -332 1824 -308Q1796 -284 1774 -246Q1751 -209 1738 -168Q1724 -126 1724 -91Q1724 -59 1738 -38Q1751 -17 1782 -17Q1823 -17 1854 -44Q1885 -70 1909 -110Q1933 -151 1951 -193Q1955 -193 1959 -192Q1963 -190 1963 -184Q1943 -134 1916 -91Q1889 -48 1854 -22Q1820 4 1774 4ZM2011 0Q1970 0 1950 -30Q1931 -59 1931 -101Q1931 -140 1946 -182Q1962 -228 1990 -266Q2019 -304 2054 -328Q2088 -351 2122 -351Q2163 -351 2182 -323Q2202 -295 2202 -252Q2202 -222 2192 -189Q2182 -156 2165 -124Q2178 -111 2202 -111Q2230 -111 2250 -129Q2270 -147 2289 -193Q2301 -193 2301 -184Q2282 -138 2258 -116Q2233 -95 2195 -96Q2172 -96 2157 -109Q2129 -63 2090 -32Q2052 0 2011 0ZM2025 -22Q2048 -22 2071 -42Q2094 -61 2113 -86Q2132 -111 2140 -129Q2124 -158 2122 -172Q2119 -187 2119 -194Q2119 -213 2129 -223Q2139 -233 2149 -233Q2163 -233 2173 -221Q2175 -232 2176 -242Q2177 -251 2177 -260Q2177 -286 2168 -302Q2158 -319 2138 -319Q2117 -319 2094 -301Q2071 -283 2050 -253Q2030 -223 2015 -186Q2002 -155 1995 -128Q1988 -100 1988 -77Q1988 -52 1997 -37Q2006 -22 2025 -22Z', NAME_BOX = [19, -790, 2301, 42];
   function placeName() {
-    var box = hero.getBoundingClientRect();
-    low = title.getBoundingClientRect().top - box.top;
-    var top = upright ? 84 : Math.max(66, H * 0.09), room = low - top - (narrow ? 26 : 44);
-    var wide = W * (upright ? 0.88 : 0.585), high = Math.max(20, Math.min(wide * 0.45, room * (upright ? 0.42 : 1)));
-    // Short windows get a smaller name, stretched a little wider.
+    // The front raccoon fills the bottom, on the line above the contents.
+    var tall = upright ? Math.min(W * 0.97, H * 0.53) : Math.min(H * 0.68, W * 0.4);
+    var wide = W * (upright ? 0.9 : 0.6), high = Math.max(20, Math.min(wide * 0.48, H * (upright ? 0.3 : 0.62)));
     wide = Math.min(wide, high * 3);
-    name = { left: upright ? (W - wide) / 2 : W * 0.045, top: top + (upright ? 0 : (room - high) * 0.4), wide: wide, high: high };
+    name = {
+      left: upright ? (W - wide) / 2 : W * 0.035,
+      top: upright ? Math.max(76, 60 + (H - tall - 60 - high) * 0.5) : Math.max(56, (H - high) * 0.5),
+      wide: wide, high: high, tall: tall
+    };
     placeCoons();
   }
 
@@ -179,23 +179,17 @@
     var w = name.wide * (upright ? 0.56 : 0.535), h = w * 319 / 560, ledge = name.top + name.high * 0.66, most = ledge - (upright ? 46 : 22);
     if (h > most) { h = most; w = h * 560 / 319; }
     walker = { pic: 'side', x: name.left + name.wide * 0.985 - w, y: ledge - h, w: w, h: h, type: typeSize(w / 95, 3.5, 7) };
-    // The other leans on the line under the picture, or over the words.
-    var base = H, tall;
-    if (upright) {
-      base = low - (narrow ? 42 : 78);
-      tall = Math.max(30, Math.min(base - name.top - name.high * 0.72, W * 0.68));
-    } else tall = Math.min(H * 0.585, W * 0.345);
+    // The other leans on the line under the picture. Its whole face shows, and
+    // its back may run off the page.
+    var tall = name.tall;
     w = tall * 730 / 506;
-    // Beside the title its whole face shows, and its back runs off the page.
-    var text = document.createRange(), left = W - w * 0.985;
-    text.selectNodeContents(title);
-    if (!upright) left = Math.max(left, Math.min(W - w * 0.76, text.getBoundingClientRect().right - hero.getBoundingClientRect().left + 88 - w * 0.06));
-    stare = { pic: 'front', x: upright ? W * 0.52 - w * 0.5 : left, y: base - tall, w: w, h: tall, type: typeSize(w / 105, 4.5, 9), lit: 0.7, wait: 3, key: '' };
+    var left = upright ? W * 0.5 - w * (w > W ? 0.4 : 0.47) : Math.min(W - w * 0.72, Math.max(W - w * 0.985, name.left + name.wide - w * 0.045));
+    stare = { pic: 'front', x: left, y: H - tall, w: w, h: tall, type: typeSize(w / 105, 4.5, 9), lit: 0.7, wait: 3, key: '' };
     stare.eyes = [[208 / 730, 267 / 506], [353 / 730, 251 / 506]].map(function (e) { return [stare.x + e[0] * w, stare.y + e[1] * tall]; });
     // One moon behind them both.
     moon = upright
-      ? { x: W * 0.5, y: stare.y + tall * 0.42, r: Math.min(W * 0.46, tall * 0.8) }
-      : { x: Math.min(W * 0.735, stare.x + w * 0.3), y: H * 0.42, r: Math.min(H * 0.37, W * 0.23) };
+      ? { x: W * 0.54, y: stare.y + tall * 0.1, r: Math.min(W * 0.44, H * 0.3) }
+      : { x: Math.min(W * 0.72, stare.x + w * 0.34), y: H * 0.43, r: Math.min(H * 0.39, W * 0.25) };
   }
 
   function shade(t, k) {
@@ -315,9 +309,9 @@
     setType(ctx, z);
     stare.eyes.forEach(function (e) {
       var glow = ctx.createRadialGradient(e[0], e[1], 0, e[0], e[1], r * 1.25);
-      glow.addColorStop(0, '#ffc24a');
-      glow.addColorStop(0.55, '#c9740f');
-      glow.addColorStop(1, 'rgba(120, 60, 0, 0)');
+      glow.addColorStop(0, '#ff6fb1');
+      glow.addColorStop(0.55, '#e50f73');
+      glow.addColorStop(1, 'rgba(120, 0, 60, 0)');
       ctx.globalAlpha = lit * 0.9;
       ctx.fillStyle = glow;
       ctx.fillRect(e[0] - r * 1.25, e[1] - r * 1.25, r * 2.5, r * 2.5);
@@ -326,7 +320,7 @@
           var d = Math.hypot(u * gw, v * gh) / r;
           if (d > 1) continue;
           ctx.globalAlpha = lit * (1 - d * 0.55);
-          strike(ctx, d < 0.5 ? '@' : 'o', e[0] + u * gw, e[1] + v * gh + z * 0.32, d < 0.5 ? '#fff6d0' : '#ffc040');
+          strike(ctx, d < 0.5 ? '@' : 'o', e[0] + u * gw, e[1] + v * gh + z * 0.32, d < 0.5 ? '#ffffff' : '#ff9ccb');
         }
       }
       ctx.globalAlpha = 1;
@@ -335,15 +329,15 @@
   }
 
   // Across and down the page, then size and turn.
-  var STARS = [[0.03, 0.09, 15, 0.2], [0.345, 0.07, 13, 0.5], [0.962, 0.2, 26, 0.22], [0.915, 0.34, 13, -0.3], [0.025, 0.52, 20, -0.25], [0.56, 0.9, 15, 0.3]];
+  var STARS = [[0.03, 0.09, 15, 0.2], [0.345, 0.07, 13, 0.5], [0.962, 0.2, 26, 0.22], [0.915, 0.34, 13, -0.3], [0.025, 0.52, 20, -0.25], [0.09, 0.88, 17, 0.3], [0.3, 0.92, 13, -0.2], [0.47, 0.86, 22, 0.15]];
 
-  // Paper stars, each cut a little unevenly. One is left out where the words or
-  // the name would cut into it.
+  // Paper stars, each cut a little unevenly. One is left out where the links
+  // or the name would cut into it.
   function cutStars() {
     var p = plate();
     star = new Uint8Array(cols * rows);
     var stars = STARS.map(function (s) {
-      return { x: s[0] * W, y: s[1] * (upright ? low * 1.6 : H), r: s[2] * (narrow ? 0.6 : Math.max(0.8, unit)), turn: s[3] };
+      return { x: s[0] * W, y: s[1] * H, r: s[2] * (narrow ? 0.6 : Math.max(0.8, unit)), turn: s[3] };
     }).filter(function (s) {
       var under = [], clear = Math.abs(Math.hypot(s.x - moon.x, s.y - moon.y) - moon.r) > s.r && Math.hypot(s.x - moon.x, s.y - moon.y) > moon.r;
       for (var y = Math.floor((s.y - s.r * 1.2) / ch); y <= (s.y + s.r * 1.2) / ch; y++) {
@@ -378,7 +372,7 @@
     for (var y = 0, i = 0; y < c.height; y++) {
       for (var x = 0; x < c.width; x++, i += 4) {
         var h = hash(x, y, 121), worn = noise(x / 5 / dpr, y / 5 / dpr, 122) * noise(x / 1.6 / dpr, y / 1.6 / dpr, 123);
-        if (h > 0.95 - worn * 0.2) { d.data[i] = light; d.data[i + 1] = light * 0.93; d.data[i + 2] = light * 0.8; d.data[i + 3] = 12 + 30 * worn; }
+        if (h > 0.95 - worn * 0.2) { d.data[i] = light; d.data[i + 1] = light * 0.86; d.data[i + 2] = light * 0.93; d.data[i + 3] = 12 + 30 * worn; }
         else d.data[i + 3] = night ? 10 + 150 * worn * h : 6 + 16 * worn;
       }
     }
@@ -386,16 +380,14 @@
     return c;
   }
 
-  // Everything fades out softly round the words, so they stay easy to read. Each
+  // Everything fades out softly round the links at the top, so they stay easy to read. Each
   // clear patch is measured from a smaller box inside the words, which rounds it.
   function clearWords() {
     var box = hero.getBoundingClientRect();
-    var name = document.createRange();
-    name.selectNodeContents(title);
-    var soft = narrow ? 64 : 135, inset = narrow ? 14 : 34;
-    var areas = [[name.getBoundingClientRect(), soft, inset], [index.getBoundingClientRect(), soft, inset]];
+    var areas = [];
     Array.prototype.forEach.call(document.querySelectorAll('.topbar-links a'), function (a) {
-      areas.push([a.getBoundingClientRect(), 44, 8]);
+      var r = a.getBoundingClientRect();
+      if (r.width) areas.push([r, 44, 8]);
     });
     // The top bar is fixed, so its words are measured from the top of the window.
     mask = new Uint8Array(cols * rows);
@@ -403,7 +395,7 @@
       for (var x = 0; x < cols; x++) {
         var px = (x + 0.5) * cw, py = (y + 0.5) * ch, m = 1;
         for (var i = 0; i < areas.length; i++) {
-          var r = areas[i][0], top = i < 2 ? r.top - box.top : r.top, left = r.left - box.left;
+          var r = areas[i][0], top = r.top, left = r.left - box.left;
           var ix = Math.min(areas[i][2], r.width / 2), iy = Math.min(areas[i][2], r.height / 2);
           var dx = Math.max(left + ix - px, px - left - r.width + ix, 0), dy = Math.max(top + iy - py, py - top - r.height + iy, 0);
           var clear = Math.sqrt(ix * ix + iy * iy);
@@ -642,7 +634,7 @@
     }).observe(hero);
   }
 
-  // The characters and the title need their fonts before anything is measured.
+  // The characters need their fonts before anything is measured.
   // Two photographs, cut out and in greys (Jon Rawlinson and Jean, CC BY 2.0;
   // credited at the foot of the page). Without them the rest still draws.
   function picture(key, src) {

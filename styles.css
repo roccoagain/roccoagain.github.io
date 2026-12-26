@@ -30,30 +30,30 @@
 :root {
   color-scheme: light dark;
 
-  /* The page follows the system theme: white in light mode, black in dark mode. */
-  --paper: #fff;
-  --hero-paper: #fff3dc;
-  --paper-line: #e3e5e8;
-  --line-strong: #c9ced6;
+  /* The page follows the system theme: black on pink in light mode, pink on black in dark mode. */
+  --paper: #fff5f9;
+  --hero-paper: #ffe1ed;
+  --paper-line: #f3d3e1;
+  --line-strong: #e3b0c7;
   --card: #fff;
-  --bar-bg: rgba(255, 255, 255, 0.85);
-  --text: #16191f;
-  --text-soft: #535864;
-  --text-faint: #6d727d;
-  --slate: #3a4763;
-  --select: rgba(58, 71, 99, 0.2);
+  --bar-bg: rgba(255, 245, 249, 0.85);
+  --text: #1a0a12;
+  --text-soft: #5f4552;
+  --text-faint: #7f5f6e;
+  --slate: #b80f62;
+  --select: rgba(255, 35, 137, 0.22);
   --print-shadow: 0 3px 8px #28251d14, 0 16px 30px #28251d17;
   --print-shadow-hover: 0 4px 10px #28251d14, 0 24px 40px #28251d26;
-  --cell-0: rgba(58, 71, 99, 0.08);
-  --cell-1: #b3bccc;
-  --cell-2: #7e8ca6;
-  --cell-3: #56647f;
-  --cell-4: #3a4763;
+  --cell-0: rgba(184, 15, 98, 0.08);
+  --cell-1: #ffb8d6;
+  --cell-2: #ff7db6;
+  --cell-3: #f02a86;
+  --cell-4: #a80c58;
 
   /* the gallery viewer is always dark */
   --ink: #f7f7f5;
 
-  --strip: 52px;
+  --strip: 60px;
   --bar: 56px;
   --gutter: clamp(24px, 5vw, 80px);
   --measure: 880px;
@@ -68,22 +68,22 @@
   :root {
     --paper: #000;
     --hero-paper: #000;
-    --paper-line: #26282d;
-    --line-strong: #3a3d44;
-    --card: #131417;
+    --paper-line: #331725;
+    --line-strong: #56263d;
+    --card: #160a10;
     --bar-bg: rgba(0, 0, 0, 0.8);
-    --text: #f2f3f5;
-    --text-soft: #aeb2ba;
-    --text-faint: #8c919a;
-    --slate: #a9b8d6;
-    --select: rgba(169, 184, 214, 0.3);
+    --text: #fff0f6;
+    --text-soft: #cfaebd;
+    --text-faint: #a88595;
+    --slate: #ff7db6;
+    --select: rgba(255, 35, 137, 0.4);
     --print-shadow: 0 3px 8px #0006, 0 16px 30px #0008;
     --print-shadow-hover: 0 4px 10px #0006, 0 24px 40px #000a;
-    --cell-0: rgba(169, 184, 214, 0.1);
-    --cell-1: #2c3546;
-    --cell-2: #435273;
-    --cell-3: #6577a0;
-    --cell-4: #a9b8d6;
+    --cell-0: rgba(255, 125, 182, 0.1);
+    --cell-1: #4a1230;
+    --cell-2: #8f1a56;
+    --cell-3: #e0207c;
+    --cell-4: #ff9cc6;
   }
 }
 
@@ -198,11 +198,6 @@ a:focus-visible {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: calc(var(--bar) + 80px) var(--gutter) calc(var(--strip) + 80px);
   color: var(--text);
   background: var(--hero-paper);
   overflow: hidden;
@@ -224,90 +219,28 @@ a:focus-visible {
   opacity: 1;
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
+/* hero.js draws the name, so the heading is only for screen readers and search.
+   Without JavaScript it shows. */
 .title {
   margin: 0;
-  font-family: var(--display);
+  padding: calc(var(--bar) + 40px) var(--gutter);
   font-weight: 400;
   font-size: clamp(38px, 7.8vw, 112px);
   line-height: 1;
   letter-spacing: -0.035em;
 }
 
-/* ── hero index ── */
-.index {
-  list-style: none;
-  width: min(100%, 600px);
-  display: flex;
-  gap: 32px;
-  margin: 40px 0 0;
+.js .title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
-  font-family: var(--display);
-  font-size: 16px;
-  line-height: 2;
-}
-
-.index-row {
-  flex: 1;
-}
-
-.index-link {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line-strong);
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  color: inherit;
-  text-decoration: none;
 }
 
-.index-link:focus-visible {
-  outline: none;
-}
-
-.index-number {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
-}
-
-.index-label {
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.25s var(--ease-out);
-}
-
-.index-link:hover .index-label,
-.index-link:focus-visible .index-label {
-  border-bottom-color: var(--text-soft);
-}
-
-.index-arrow {
-  margin-left: auto;
-  font-family: var(--sans);
-  color: var(--text-soft);
-  transition: transform 0.3s var(--ease-out);
-}
-
-.index-link:hover .index-arrow,
-.index-link:focus-visible .index-arrow {
-  transform: translate(2px, -2px);
-}
-
-@media (hover: hover) {
-  .index:hover .index-row:not(:hover) {
-    opacity: 0.7;
-    transition: opacity 0.3s var(--ease-out);
-  }
-}
-
-/* ── bottom strip ── */
+/* ── contents, along the bottom of the hero ── */
 .strip {
   position: absolute;
   left: 0;
@@ -316,30 +249,44 @@ a:focus-visible {
   z-index: 2;
   height: var(--strip);
   padding: 0 var(--gutter);
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 16px;
-  border-top: 1px solid var(--paper-line);
-  font-size: 12.5px;
-  color: var(--text-soft);
+  border-top: 1px solid var(--line-strong);
+  background: var(--hero-paper);
 }
 
-.strip a {
+.index {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.index-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  white-space: nowrap;
   color: inherit;
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  transition: color 0.25s var(--ease-out);
 }
 
-.strip a svg {
-  animation: bob 2.4s ease-in-out infinite;
+.index-link:hover,
+.index-link:focus-visible {
+  color: var(--slate);
 }
 
-@keyframes bob {
-  0%, 100% { transform: translateY(-1px); }
-  50% { transform: translateY(2px); }
+.index-link:focus-visible {
+  outline-offset: -2px;
+}
+
+.index-number {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
 }
 
 /* ── content ── */
@@ -1166,11 +1113,6 @@ a:focus-visible {
   animation-delay: calc(0.25s + var(--i, 0) * 0.09s);
 }
 
-.is-ready .title.fx {
-  animation-name: fx-title-in;
-  animation-duration: 1.1s;
-}
-
 /* The top bar is position:fixed and later gains backdrop-filter. A filter left
    behind by animation-fill-mode:forwards nests the backdrop group in WebKit,
    so fade it with opacity only and leave its filter at none. */
@@ -1194,12 +1136,6 @@ a:focus-visible {
   transform: none;
 }
 
-@keyframes fx-title-in {
-  0% { opacity: 0; filter: blur(26px); }
-  45% { opacity: 1; }
-  100% { opacity: 1; filter: blur(0); }
-}
-
 @keyframes fx-fade-in {
   0% { opacity: 0; }
   100% { opacity: 1; }
@@ -1213,8 +1149,7 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fx,
-  .reveal,
-  .strip a svg {
+  .reveal {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -1248,20 +1183,8 @@ a:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .hero {
-    min-height: 88svh;
-    padding-bottom: calc(var(--strip) + 48px);
-  }
-  .title {
-    font-size: clamp(38px, 10vw, 60px);
-  }
-  .index {
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-top: 32px;
-  }
-  .index-row {
-    flex: 1 1 120px;
+  .index-number {
+    display: none;
   }
   .content {
     padding-top: 56px;
