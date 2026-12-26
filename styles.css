@@ -30,21 +30,22 @@
 :root {
   color-scheme: light dark;
 
-  /* The page follows the system theme: black on pink in light mode, pink on black in dark mode. */
-  --paper: #fff5f9;
+  /* The page follows the system theme: white in light mode, black in dark mode.
+     Boxes, lines and text stay neutral. Pink is for the hero, links and activity. */
+  --paper: #fff;
   --hero-paper: #ffe1ed;
-  --paper-line: #f3d3e1;
-  --line-strong: #e3b0c7;
+  --paper-line: #e5e5e7;
+  --line-strong: #cbcbcf;
   --card: #fff;
-  --bar-bg: rgba(255, 245, 249, 0.85);
-  --text: #1a0a12;
-  --text-soft: #5f4552;
-  --text-faint: #7f5f6e;
+  --bar-bg: rgba(255, 255, 255, 0.85);
+  --text: #18181a;
+  --text-soft: #56565b;
+  --text-faint: #6f6f75;
   --slate: #b80f62;
   --select: rgba(255, 35, 137, 0.22);
   --print-shadow: 0 3px 8px #28251d14, 0 16px 30px #28251d17;
   --print-shadow-hover: 0 4px 10px #28251d14, 0 24px 40px #28251d26;
-  --cell-0: rgba(184, 15, 98, 0.08);
+  --cell-0: rgba(24, 24, 26, 0.06);
   --cell-1: #ffb8d6;
   --cell-2: #ff7db6;
   --cell-3: #f02a86;
@@ -68,18 +69,18 @@
   :root {
     --paper: #000;
     --hero-paper: #000;
-    --paper-line: #331725;
-    --line-strong: #56263d;
-    --card: #160a10;
+    --paper-line: #28282b;
+    --line-strong: #3c3c40;
+    --card: #141415;
     --bar-bg: rgba(0, 0, 0, 0.8);
-    --text: #fff0f6;
-    --text-soft: #cfaebd;
-    --text-faint: #a88595;
+    --text: #f4f4f5;
+    --text-soft: #b0b0b5;
+    --text-faint: #8f8f95;
     --slate: #ff7db6;
     --select: rgba(255, 35, 137, 0.4);
     --print-shadow: 0 3px 8px #0006, 0 16px 30px #0008;
     --print-shadow-hover: 0 4px 10px #0006, 0 24px 40px #000a;
-    --cell-0: rgba(255, 125, 182, 0.1);
+    --cell-0: rgba(255, 255, 255, 0.08);
     --cell-1: #4a1230;
     --cell-2: #8f1a56;
     --cell-3: #e0207c;
@@ -249,8 +250,8 @@ a:focus-visible {
   z-index: 2;
   height: var(--strip);
   padding: 0 var(--gutter);
-  border-top: 1px solid var(--line-strong);
-  background: var(--hero-paper);
+  border-top: 1px solid var(--paper-line);
+  background: var(--paper);
 }
 
 .index {
@@ -671,7 +672,7 @@ a:focus-visible {
   background: var(--cell-0);
   font-size: 12px;
   line-height: 1.5;
-  color: var(--slate);
+  color: var(--text-soft);
 }
 
 @media (hover: hover) {
