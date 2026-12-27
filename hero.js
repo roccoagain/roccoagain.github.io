@@ -1,10 +1,10 @@
 // Hero background: a big moon coming up over still water, with "Rocco" in cyan
 // cursive standing on the waterline and both of them reflected below. It is made
-// like a print: blocks, chain mesh, contour lines and runs of letters set in
-// character cells, and cut-paper stars, on grainy paper. The reflection drifts,
-// and ripples round the pointer. Light mode is cyan paper and dark mode is black.
-// The animation pauses off screen or in a hidden tab, and holds a single frame
-// when the visitor prefers reduced motion.
+// like a print: blocks, chain mesh and contour lines set in character cells, and
+// cut-paper stars, on grainy paper. The reflection drifts, and ripples round the
+// pointer. Light mode is cyan paper and dark mode is black. The animation pauses
+// off screen or in a hidden tab, and holds a single frame when the visitor
+// prefers reduced motion.
 (function () {
   var hero = document.querySelector('.hero');
   var canvas = document.querySelector('.hero-scene');
@@ -15,11 +15,11 @@
   var FPS = 15;
 
   // Inks, in the order the palettes list them, after 0 for none.
-  var PALE = 1, TYPE = 2, GLOW = 3, GLOW2 = 4, LINE = 5, LINE2 = 6, MOON = 7, MOON2 = 8, COLD = 9, SUNK = 10;
+  var PALE = 1, GLOW = 2, GLOW2 = 3, LINE = 4, LINE2 = 5, MOON = 6, MOON2 = 7, COLD = 8, SUNK = 9;
   var COLORS = {
-    //      pale       type       glow       glow2      line       line2      moon       moon2      cold       sunk
-    dark: ['#dffaff', '#00596a', '#04191f', '#072b35', '#effdff', '#4adcf0', '#a4eff9', '#4fd8ea', '#1fcfe8', '#00859a'],
-    light: ['#08161a', '#00505f', '#bdf3fa', '#a4edf7', '#08161a', '#00a5bd', '#8beef9', '#45d6ea', '#008499', '#12b9d0']
+    //      pale       glow       glow2      line       line2      moon       moon2      cold       sunk
+    dark: ['#dffaff', '#04191f', '#072b35', '#effdff', '#4adcf0', '#a4eff9', '#4fd8ea', '#1fcfe8', '#00859a'],
+    light: ['#08161a', '#bdf3fa', '#a4edf7', '#08161a', '#00a5bd', '#8beef9', '#45d6ea', '#008499', '#12b9d0']
   };
   var PLATES = {
     dark: { star: '#cff8ff', word: '#00cfe8', word2: '#00b0c8', edge: '#dcfaff', fleck: 255 },
@@ -55,13 +55,8 @@
   }
   // ── a grid of cells ──
   // Characters are kept as places in this list.
-  var GLYPHS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ+*.';
+  var GLYPHS = ' +*.';
   function glyph(c) { return GLYPHS.indexOf(c); }
-  // Letters come in runs, with the odd stutter, like a printout.
-  function letter(x, y, s) {
-    var h = hash(x, y, s);
-    return h < 0.3 ? glyph('AAMZ'.charAt(Math.floor(noise(x / 7, y * 3.7, s) * 3.99))) : 1 + Math.floor((h - 0.3) / 0.7 * 25.99);
-  }
 
   var LAYERS = ['zone', 'bg', 'tex', 'texInk', 'plate', 'ch', 'ink'];
   function Grid(n) {
@@ -149,7 +144,7 @@
         }
       }
     });
-    // Cells wholly inside a stroke can carry a letter.
+    // How many blocks fill a cell, to tell how much of it a stroke covers.
     solid = Math.floor(cw / step) * Math.floor(ch / step);
     return p.canvas;
   }
@@ -288,10 +283,9 @@
         var px = (x + 0.5) * cw, py = (y + 0.5) * ch, r = reach[i];
         if (y >= shore) reflect(g, i, x, y, px, py, night);
         else if (Math.hypot(px - moon.x, py - moon.y) < moon.r) {
-          // Seas on the moon are mesh, and letters run across the plains.
+          // Seas on the moon are mesh.
           var sea = noise(x / 13, y / 5.4, 71) * 0.7 + noise(x / 4.5, y / 2, 72) * 0.3;
           g.set(i, DISC, sea > 0.66 ? MOON2 : MOON, sea > 0.56 && sea < 0.7 ? MESH : 0, sea > 0.66 ? MOON : MOON2);
-          if (sea < 0.42 && noise(x / 5, y * 5.3, 43) > 0.56) g.type(i, letter(x, y, 41), TYPE);
         } else if (r > 0) {
           var v = r * 0.6 + (noise(x / 22 + time * 0.025, y / 7.5, 73) - 0.5) * 0.9 + (noise(x / 7 + time * 0.04, y / 2.7, 74) - 0.5) * 0.4;
           if (v > 0.24) g.set(i, v < 0.45 ? AIR : AIR2, v < 0.32 ? 0 : v < 0.45 ? GLOW : GLOW2, v < 0.36 || v > 0.6 ? MESH : 0, v < 0.36 ? GLOW2 : GLOW);
@@ -304,7 +298,6 @@
         if (word[i]) {
           g.plate[i] |= SCRIPT;
           g.ch[i] = 0;
-          if (g.zone[i] >= AIR2 && g.zone[i] <= DISC && word[i] >= solid && noise(x / 4, y * 4.7, 80) > 0.82) g.type(i, letter(x, y, 81), night ? PALE : MOON);
         }
       }
     }
