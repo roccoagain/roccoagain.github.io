@@ -20,193 +20,168 @@
   <meta property="og:title" content="Rocco Antoniou" />
   <meta property="og:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
   <meta property="og:url" content="https://roccoantoniou.com/" />
-  <meta property="og:image" content="https://roccoantoniou.com/images/og-image.jpg?v=12" />
+  <meta property="og:image" content="https://roccoantoniou.com/images/og-image.jpg?v=13" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The bright cyan cursive name Rocco stands on still water in front of a big pale cyan moon, both reflected below" />
+  <meta property="og:image:alt" content="Rocco Antoniou's homepage: a short introduction above a list of projects, with the robot simulator highlighted in cyan and shown in a picture beside it" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rocco Antoniou" />
   <meta name="twitter:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
-  <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=12" />
-  <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=13" />
+  <link rel="preload" href="fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
-  <header class="topbar fx" style="--i: 3">
-    <a class="topbar-name" href="#top" tabindex="-1">Rocco Antoniou</a>
-    <nav class="topbar-links" aria-label="Contact">
-      <a href="mailto:roccoantoniou@gmail.com">roccoantoniou@gmail.com</a>
+  <header class="topbar" id="top">
+    <h1 class="topbar-name">Rocco Antoniou</h1>
+    <nav class="topbar-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <!-- <a href="#artifacts">Artifacts</a> (hidden while empty, see README) -->
+      <a href="#activity">Activity</a>
+      <a href="mailto:roccoantoniou@gmail.com">Email</a>
       <a href="https://github.com/roccoagain" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
   </header>
 
-  <section class="hero" id="top">
-    <canvas class="hero-scene" aria-hidden="true"></canvas>
-    <h1 class="title">Rocco Antoniou</h1>
-
-    <nav class="strip fx" style="--i: 2" aria-label="Contents">
-      <ol class="index">
-        <li class="index-row">
-          <a class="index-link" href="#about">
-            <span class="index-number">[01]</span>
-            <span class="index-label">About</span>
-          </a>
-        </li>
-        <li class="index-row">
-          <a class="index-link" href="#projects">
-            <span class="index-number">[02]</span>
-            <span class="index-label">Projects</span>
-          </a>
-        </li>
-        <!-- Artifacts is hidden while it's empty. To bring it back, uncomment this
-             link, the #artifacts section and the artifacts.js script tag below,
-             and renumber Activity to [04] here and in its section heading.
-        <li class="index-row">
-          <a class="index-link" href="#artifacts">
-            <span class="index-number">[03]</span>
-            <span class="index-label">Artifacts</span>
-          </a>
-        </li>
-        -->
-        <li class="index-row">
-          <a class="index-link" href="#activity">
-            <span class="index-number">[03]</span>
-            <span class="index-label">Activity</span>
-          </a>
-        </li>
-      </ol>
-    </nav>
-  </section>
-
   <main class="content">
-    <section class="intro reveal" id="about">
-      <h2 class="block-title"><span class="block-number">[01]</span> About</h2>
+    <section class="intro" id="about">
+      <h2 class="visually-hidden">About</h2>
       <p class="intro-text">I'm Rocco, an electrical and computer engineering student at CU Boulder. As a director at CU Robotics, I lead our software and firmware engineers and work with the other directors to bring our robots together. Come see what we're building at <a href="https://curobotics.net" target="_blank" rel="noopener noreferrer">curobotics.net</a>.</p>
     </section>
 
-    <section class="block reveal" id="projects" aria-labelledby="projects-title">
-      <h2 class="block-title" id="projects-title"><span class="block-number">[02]</span> Projects</h2>
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <h2 class="block-title" id="projects-title">Projects</h2>
       <ul class="projects">
-        <li class="project is-wide">
-          <h3 class="project-name">Software-in-the-loop robot simulator <span class="project-private">Private repo</span></h3>
-          <p class="project-blurb">A simulator for developing and testing CU Robotics' firmware. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model. The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
-          <figure class="project-shots">
-            <img src="images/sim-field.webp" width="1600" height="670" alt="The simulated competition field from above in the dark, with six robots spread across it, some of them firing glowing projectiles" loading="lazy" decoding="async" />
-            <img src="images/sim-engineer-cube.webp" width="1200" height="675" alt="The simulated engineer robot holding up a yellow cube in its gripper" loading="lazy" decoding="async" />
-            <figcaption>Our robots on the ARC Robotics 2027 field, in the simulator</figcaption>
-          </figure>
-          <ul class="tags" aria-label="Technologies">
-            <li>C++</li><li>Python</li><li>MuJoCo</li><li>Onshape</li><li>TypeScript</li><li>Docker</li>
-          </ul>
-        </li>
-        <li class="project is-wide has-robot">
-          <h3 class="project-name"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">CU Robotics firmware</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">The firmware that runs our competition robots on a Teensy 4.1. My work includes the build system, automated tests, safety checks and the link to the match referee system.</p>
-          <ul class="tags" aria-label="Technologies">
-            <li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li>
-          </ul>
-          <figure class="project-board">
-            <img src="images/teensy-4.1.webp" width="800" height="226" alt="A Teensy 4.1 microcontroller board seen from above" loading="lazy" decoding="async" />
-            <figcaption>Teensy 4.1</figcaption>
-          </figure>
-          <figure class="project-robot">
-            <picture>
-              <source srcset="images/gerald-still.webp" media="(prefers-reduced-motion: reduce)" />
-              <source srcset="images/gerald.avif" type="image/avif" />
-              <img src="images/gerald-still.webp" width="800" height="830" alt="3D render of Gerald, a round four-wheeled robot, spinning its chassis while its turret swings between targets and holds its aim" loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>Gerald, CU Robotics' standard robot</figcaption>
-          </figure>
-        </li>
-        <li class="project">
-          <h3 class="project-name"><a href="https://github.com/B1narySolutions/amp-hardware" target="_blank" rel="noopener noreferrer">Neural guitar amp hardware</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">Circuit boards for my capstone team's portable guitar amp, which uses neural networks to sound like real amps. I designed the audio board, which takes in the guitar, carries the Daisy Seed audio processor and drives the headphones.</p>
-          <figure class="project-renders">
-            <img src="images/amp-audio-board-angle.webp" width="1000" height="641" alt="Angled 3D render of the amp's rev 2 audio board, with the Daisy Seed, audio jacks and screw terminals" loading="lazy" decoding="async" />
-            <img src="images/amp-audio-board-top.webp" width="1000" height="785" alt="Top-down 3D render of the rev 2 audio board" loading="lazy" decoding="async" />
-            <figcaption>Daisy Seed3 carrier board (rev 2)</figcaption>
-          </figure>
-          <ul class="tags" aria-label="Technologies">
-            <li>KiCad</li><li>PCB design</li><li>Analog audio</li><li>Op-amps</li>
-          </ul>
-        </li>
-        <li class="project">
-          <h3 class="project-name"><a href="https://github.com/B1narySolutions/amp-firmware" target="_blank" rel="noopener noreferrer">Neural guitar amp firmware</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">Firmware for the same amp. It runs Neural Amp Modeler (NAM) models of five real guitar amps in real time at 48 kHz, plus effects and a touchscreen.</p>
-          <figure class="project-renders project-waves">
-            <img src="images/amp-firmware-waveforms.svg" width="388" height="352" alt="Stacked waveforms of one note getting louder: a clean sine wave in, and the different distorted shapes that five amp models turn it into" loading="lazy" decoding="async" />
-            <figcaption>One note, louder from top to bottom, run through the firmware's five amp models</figcaption>
-          </figure>
-          <ul class="tags" aria-label="Technologies">
-            <li>C++</li><li>Daisy Seed</li><li>Real-time DSP</li><li>Neural amp modeling</li>
-          </ul>
-          <figure class="project-board">
-            <img src="images/daisy-seed3.webp" width="800" height="269" alt="A Daisy Seed3 audio processor board seen from above" loading="lazy" decoding="async" />
-            <figcaption>Daisy Seed3 (photo: Electrosmith)</figcaption>
-          </figure>
-        </li>
-        <li class="project">
-          <h3 class="project-name"><a href="https://github.com/roccoagain/stm32-freertos-labyrinth" target="_blank" rel="noopener noreferrer">STM32 Labyrinth Game</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">A tilt-controlled maze game for an STM32 board. Three FreeRTOS tasks handle the physics, display and LEDs, and every maze is randomly generated.</p>
-          <figure class="project-renders project-screen">
-            <picture>
-              <source srcset="images/labyrinth-game-still.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="images/labyrinth-game.webp" width="720" height="960" alt="The game's screen during a winning round: a red ball rolls through a maze, avoiding black holes, to reach each yellow target zone" loading="lazy" decoding="async" />
-            </picture>
-            <figcaption>A winning round, drawn by the game's own code</figcaption>
-          </figure>
-          <ul class="tags" aria-label="Technologies">
-            <li>C</li><li>FreeRTOS</li><li>STM32</li><li>SPI gyroscope</li><li>SystemView</li>
-          </ul>
-        </li>
-        <li class="project">
-          <h3 class="project-name"><a href="https://github.com/roccoagain/rv32i-pipelined-cpu" target="_blank" rel="noopener noreferrer">RISC-V CPU</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">The pipeline stages of a 5-stage RV32I processor, with data forwarding, load-use stalls and branch flushing.</p>
-          <figure class="project-renders project-waves">
-            <img src="images/riscv-cpu-pipeline.svg" width="388" height="478" alt="Pipeline diagram: a diagonal cascade of instructions, each moving through fetch, decode, execute, memory and write back, with stalls and flushed instructions visible" loading="lazy" decoding="async" />
-            <figcaption>The CPU sorting a list. Each row is an instruction moving through the pipeline. Faded ones were flushed by a branch.</figcaption>
-          </figure>
-          <ul class="tags" aria-label="Technologies">
-            <li>SystemVerilog</li><li>RISC-V</li><li>Pipelining</li><li>Icarus Verilog</li>
-          </ul>
-        </li>
-        <li class="project is-wide">
-          <h3 class="project-name"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Right Half-Plane audio plugins</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">Audio Unit plugins for making music on a Mac. Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops. Damper finds harsh, ringing frequencies and turns them down only while they happen.</p>
-          <div class="project-plugins">
-            <img src="images/rhp-clutch.webp" width="1200" height="763" style="--ratio: 1.573" alt="Clutch: a time curve and a volume curve drawn over a waveform, with a row of knobs below" loading="lazy" decoding="async" />
-            <img src="images/rhp-damper.webp" width="1200" height="613" style="--ratio: 1.957" alt="Damper: a spectrum with the frequencies being cut shown in pink above it" loading="lazy" decoding="async" />
+        <li class="project is-open">
+          <h3 class="project-name" id="simulator-name"><button type="button" aria-expanded="true" aria-controls="simulator">Software-in-the-loop robot simulator</button></h3>
+          <div class="project-panel" id="simulator" role="group" aria-labelledby="simulator-name">
+            <figure class="shots">
+              <img src="images/sim-engineer-cube.webp" width="1200" height="675" alt="The simulated engineer robot holding up a yellow cube in its gripper" decoding="async" />
+            </figure>
+            <p class="project-blurb">A simulator for developing and testing CU Robotics' firmware. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model. The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Python</li><li>MuJoCo</li><li>Onshape</li><li>TypeScript</li><li>Docker</li></ul>
+            <p class="project-links"><span>Private repo</span></p>
+            <figure class="shots">
+              <img src="images/sim-field.webp" width="1600" height="670" alt="The simulated competition field from above in the dark, with six robots spread across it, some of them firing glowing projectiles" loading="lazy" decoding="async" />
+              <figcaption>Our robots on the ARC Robotics 2027 field, in the simulator</figcaption>
+            </figure>
           </div>
-          <ul class="tags" aria-label="Technologies">
-            <li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li>
-          </ul>
         </li>
-        <li class="project is-wide">
-          <h3 class="project-name"><a href="https://github.com/roccoagain/deep-dive" target="_blank" rel="noopener noreferrer">Deep Dive</a> <span class="project-arrow" aria-hidden="true">↗</span></h3>
-          <p class="project-blurb">An underwater action game that runs in the browser. Pick one of six divers and fight through hordes and bosses, deeper each time. It's built without a game engine or any libraries: the pixel-art renderer is written directly in WebGL, the maps are randomly generated, and all the sound and music is synthesized in code.</p>
-          <figure class="project-game">
-            <picture>
-              <source srcset="images/deep-dive-still.webp" media="(prefers-reduced-motion: reduce)" />
-              <source srcset="images/deep-dive.avif" type="image/avif" />
-              <img src="images/deep-dive-still.webp" width="1280" height="640" alt="Deep Dive's title screen with its six pixel-art divers, then gameplay: a fight with two bosses, clouds of green gas, and a horde closing in" loading="lazy" decoding="async" />
-            </picture>
-          </figure>
-          <div class="project-foot">
-            <ul class="tags" aria-label="Technologies">
-              <li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li>
-            </ul>
-            <a class="project-play" href="https://roccoantoniou.com/deep-dive/" target="_blank" rel="noopener noreferrer">Play in your browser</a>
+        <li class="project">
+          <h3 class="project-name" id="firmware-name"><button type="button" aria-expanded="false" aria-controls="firmware">CU Robotics firmware</button></h3>
+          <div class="project-panel" id="firmware" role="group" aria-labelledby="firmware-name">
+            <figure class="frame">
+              <picture>
+                <source srcset="images/gerald-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/gerald.avif" type="image/avif" />
+                <img src="images/gerald-still.webp" width="800" height="830" alt="3D render of Gerald, a round four-wheeled robot, spinning its chassis while its turret swings between targets and holds its aim" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>Gerald, CU Robotics' standard robot</figcaption>
+            </figure>
+            <p class="project-blurb">The firmware that runs our competition robots on a Teensy 4.1. My work includes the build system, automated tests, safety checks and the link to the match referee system.</p>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li></ul>
+            <p class="project-links"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+            <figure class="strip">
+              <img src="images/teensy-4.1.webp" width="800" height="226" alt="A Teensy 4.1 microcontroller board seen from above" loading="lazy" decoding="async" />
+              <figcaption>Teensy 4.1</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="amp-hardware-name"><button type="button" aria-expanded="false" aria-controls="amp-hardware">Neural guitar amp hardware</button></h3>
+          <div class="project-panel" id="amp-hardware" role="group" aria-labelledby="amp-hardware-name">
+            <figure class="frame is-pair">
+              <img src="images/amp-audio-board-angle.webp" width="1000" height="641" alt="Angled 3D render of the amp's rev 2 audio board, with the Daisy Seed, audio jacks and screw terminals" loading="lazy" decoding="async" />
+              <img src="images/amp-audio-board-top.webp" width="1000" height="785" alt="Top-down 3D render of the rev 2 audio board" loading="lazy" decoding="async" />
+              <figcaption>Daisy Seed3 carrier board (rev 2)</figcaption>
+            </figure>
+            <p class="project-blurb">Circuit boards for my capstone team's portable guitar amp, which uses neural networks to sound like real amps. I designed the audio board, which takes in the guitar, carries the Daisy Seed audio processor and drives the headphones.</p>
+            <ul class="tags" aria-label="Technologies"><li>KiCad</li><li>PCB design</li><li>Analog audio</li><li>Op-amps</li></ul>
+            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-hardware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="amp-firmware-name"><button type="button" aria-expanded="false" aria-controls="amp-firmware">Neural guitar amp firmware</button></h3>
+          <div class="project-panel" id="amp-firmware" role="group" aria-labelledby="amp-firmware-name">
+            <figure class="frame is-chart">
+              <img src="images/amp-firmware-waveforms.svg?v=2" width="388" height="352" alt="Stacked waveforms of one note getting louder: a clean sine wave in, and the different distorted shapes that five amp models turn it into" loading="lazy" decoding="async" />
+              <figcaption>One note, louder from top to bottom, run through the firmware's five amp models</figcaption>
+            </figure>
+            <p class="project-blurb">Firmware for the same amp. It runs Neural Amp Modeler (NAM) models of five real guitar amps in real time at 48 kHz, plus effects and a touchscreen.</p>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Daisy Seed</li><li>Real-time DSP</li><li>Neural amp modeling</li></ul>
+            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+            <figure class="strip">
+              <img src="images/daisy-seed3.webp" width="800" height="269" alt="A Daisy Seed3 audio processor board seen from above" loading="lazy" decoding="async" />
+              <figcaption>Daisy Seed3 (photo: Electrosmith)</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="labyrinth-name"><button type="button" aria-expanded="false" aria-controls="labyrinth">STM32 Labyrinth Game</button></h3>
+          <div class="project-panel" id="labyrinth" role="group" aria-labelledby="labyrinth-name">
+            <figure class="frame is-screen">
+              <picture>
+                <source srcset="images/labyrinth-game-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <img src="images/labyrinth-game.webp" width="720" height="960" alt="The game's screen during a winning round: a red ball rolls through a maze, avoiding black holes, to reach each yellow target zone" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>A winning round, drawn by the game's own code</figcaption>
+            </figure>
+            <p class="project-blurb">A tilt-controlled maze game for an STM32 board. Three FreeRTOS tasks handle the physics, display and LEDs, and every maze is randomly generated.</p>
+            <ul class="tags" aria-label="Technologies"><li>C</li><li>FreeRTOS</li><li>STM32</li><li>SPI gyroscope</li><li>SystemView</li></ul>
+            <p class="project-links"><a href="https://github.com/roccoagain/stm32-freertos-labyrinth" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="riscv-cpu-name"><button type="button" aria-expanded="false" aria-controls="riscv-cpu">RISC-V CPU</button></h3>
+          <div class="project-panel" id="riscv-cpu" role="group" aria-labelledby="riscv-cpu-name">
+            <figure class="frame is-chart">
+              <img src="images/riscv-cpu-pipeline.svg?v=2" width="388" height="478" alt="Pipeline diagram: a diagonal cascade of instructions, each moving through fetch, decode, execute, memory and write back, with stalls and flushed instructions visible" loading="lazy" decoding="async" />
+              <figcaption>The CPU sorting a list. Each row is an instruction moving through the pipeline. Faded ones were flushed by a branch.</figcaption>
+            </figure>
+            <p class="project-blurb">The pipeline stages of a 5-stage RV32I processor, with data forwarding, load-use stalls and branch flushing.</p>
+            <ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>RISC-V</li><li>Pipelining</li><li>Icarus Verilog</li></ul>
+            <p class="project-links"><a href="https://github.com/roccoagain/rv32i-pipelined-cpu" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="plugins-name"><button type="button" aria-expanded="false" aria-controls="plugins">Right Half-Plane audio plugins</button></h3>
+          <div class="project-panel" id="plugins" role="group" aria-labelledby="plugins-name">
+            <figure class="shots">
+              <img src="images/rhp-clutch.webp" width="1200" height="763" alt="Clutch: a time curve and a volume curve drawn over a waveform, with a row of knobs below" loading="lazy" decoding="async" />
+            </figure>
+            <p class="project-blurb">Audio Unit plugins for making music on a Mac. Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops. Damper finds harsh, ringing frequencies and turns them down only while they happen.</p>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li></ul>
+            <p class="project-links"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+            <figure class="shots">
+              <img src="images/rhp-damper.webp" width="1200" height="613" alt="Damper: a spectrum with the frequencies being cut shown in pink above it" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        </li>
+        <li class="project">
+          <h3 class="project-name" id="deep-dive-name"><button type="button" aria-expanded="false" aria-controls="deep-dive">Deep Dive</button></h3>
+          <div class="project-panel" id="deep-dive" role="group" aria-labelledby="deep-dive-name">
+            <figure class="shots">
+              <picture>
+                <source srcset="images/deep-dive-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/deep-dive.avif" type="image/avif" />
+                <img src="images/deep-dive-still.webp" width="1280" height="640" alt="Deep Dive's title screen with its six pixel-art divers, then gameplay: a fight with two bosses, clouds of green gas, and a horde closing in" loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+            <p class="project-blurb">An underwater action game that runs in the browser. Pick one of six divers and fight through hordes and bosses, deeper each time. It's built without a game engine or any libraries: the pixel-art renderer is written directly in WebGL, the maps are randomly generated, and all the sound and music is synthesized in code.</p>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li></ul>
+            <p class="project-links"><a href="https://roccoantoniou.com/deep-dive/" target="_blank" rel="noopener noreferrer">Play in your browser ↗</a> <a href="https://github.com/roccoagain/deep-dive" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- Artifacts section, hidden while empty (see the note in the contents list).
-    <section class="block reveal" id="artifacts">
-      <h2 class="block-title"><span class="block-number">[03]</span> Artifacts</h2>
+    <!-- Artifacts section, hidden while empty (see README).
+    <section class="block" id="artifacts">
+      <h2 class="block-title">Artifacts</h2>
       <p class="block-lede">Small, self-contained pages I've built. This list finds them on its own: any folder in the site's repo with a page in it shows up here.</p>
       <ul class="rows" id="artifact-list">
         <li><span class="row-blurb">Nothing here right now. New pages show up on their own.</span></li>
@@ -214,8 +189,8 @@
     </section>
     -->
 
-    <section class="block reveal" id="activity">
-      <h2 class="block-title"><span class="block-number">[03]</span> Activity</h2>
+    <section class="block" id="activity">
+      <h2 class="block-title">Activity</h2>
       <p class="block-lede" id="contrib-lede">Loading the last year from GitHub…</p>
       <div class="graph-wrap">
         <div class="graph" id="contrib-graph" role="img" aria-label="GitHub contribution graph for the last year"></div>
@@ -239,9 +214,8 @@
     </footer>
   </main>
 
-  <script src="hero.js?v=10" defer></script>
-  <script src="main.js?v=4" defer></script>
-  <!-- <script src="artifacts.js?v=1" defer></script> (Artifacts hidden while empty) -->
-  <script src="activity.js?v=2" defer></script>
+  <script src="main.js?v=5" defer></script>
+  <!-- <script src="artifacts.js?v=2" defer></script> (Artifacts hidden while empty) -->
+  <script src="activity.js?v=3" defer></script>
 </body>
 </html>
