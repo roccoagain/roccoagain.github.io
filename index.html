@@ -82,7 +82,8 @@
               </picture>
               <figcaption>Gerald, CU Robotics' standard robot</figcaption>
             </figure>
-            <p class="project-blurb">The firmware that runs our competition robots on a Teensy 4.1. My work includes the build system, automated tests, safety checks and the link to the match referee system.</p>
+            <p class="project-blurb">The firmware that runs our competition robots on a Teensy 4.1. For the engineer robot, I program the drivers for the motors in its arm. I wrote one of the two CAN motor drivers and reworked the other, so the firmware can command torque and read back each motor's speed and position. I'm also writing the arm's control code, which accounts for its linkages and holds it up against gravity.</p>
+            <p class="project-blurb">For all our robots, I updated the match referee link to the 2026 protocol and added drawing on the driver's screen, wrote a profiler for timing sections of code, and reworked the safety checks so the log shows why a robot was stopped. I also look after the build system and set up the CI that builds and tests every pull request.</p>
             <ul class="tags" aria-label="Technologies"><li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li></ul>
             <p class="project-links"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
             <figure class="strip">
