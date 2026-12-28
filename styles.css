@@ -389,7 +389,7 @@ figcaption {
   .js .projects {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    grid-template-rows: repeat(8, auto) 1fr;
+    grid-template-rows: repeat(6, auto) 1fr;
     column-gap: 56px;
     border-top: 0;
   }
