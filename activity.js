@@ -159,7 +159,6 @@
       if (row.times > 1 && !pushes) name.appendChild(el('span', 'row-count', '×' + row.times));
       var li = el('li');
       li.appendChild(name);
-      li.appendChild(el('span', 'row-leader'));
       li.appendChild(el('span', 'row-when', timeAgo(row.at)));
       list.appendChild(li);
     });

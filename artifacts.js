@@ -69,7 +69,6 @@
       name.appendChild(link);
       var li = el('li');
       li.appendChild(name);
-      li.appendChild(el('span', 'row-leader'));
       li.appendChild(el('span', 'row-when', '/' + item.href.replace(/\/$/, '')));
       if (item.blurb) {
         li.className = 'has-blurb';

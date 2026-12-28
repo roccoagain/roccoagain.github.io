@@ -1,29 +1,59 @@
+// The project index. On wide screens it is a list with the chosen project beside
+// it, picked by pointing, focusing or clicking. On narrow ones each project opens
+// under its own name. Without JavaScript every project is simply shown.
 (function () {
-  var root = document.documentElement;
-  var topbar = document.querySelector('.topbar');
-  var hero = document.querySelector('.hero');
-  var reveals = document.querySelectorAll('.reveal');
+  var HOVER_DELAY = 90; // so crossing the list on the way to a panel doesn't switch it
 
-  // Play the hero entrance.
-  root.classList.add('is-ready');
+  var list = document.querySelector('.projects');
+  var projects = Array.prototype.slice.call(list.querySelectorAll('.project'));
+  var wide = window.matchMedia('(min-width: 960px)');
+  var timer;
 
-  if (!('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-    return;
+  function button(project) { return project.querySelector('button'); }
+
+  function setOpen(project, open) {
+    project.classList.toggle('is-open', open);
+    button(project).setAttribute('aria-expanded', String(open));
   }
 
-  // The top bar switches to its light theme once the hero scrolls away.
-  new IntersectionObserver(function (entries) {
-    topbar.classList.toggle('is-light', !entries[0].isIntersecting);
-  }, { rootMargin: '-56px 0px 0px 0px', threshold: 0 }).observe(hero);
+  function select(project) {
+    clearTimeout(timer);
+    projects.forEach(function (p) { setOpen(p, p === project); });
+  }
 
-  // Content sections blur in as they enter the viewport.
-  var revealer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealer.unobserve(entry.target);
+  projects.forEach(function (project) {
+    var b = button(project);
+
+    b.addEventListener('click', function () {
+      if (wide.matches) return select(project);
+      // Closing a project above moves the page, so hold the tapped name still.
+      var top = b.getBoundingClientRect().top;
+      select(project.classList.contains('is-open') ? null : project);
+      window.scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' });
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-  reveals.forEach(function (el) { revealer.observe(el); });
+
+    b.addEventListener('pointerenter', function (e) {
+      if (!wide.matches || e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      timer = setTimeout(select, HOVER_DELAY, project);
+    });
+    b.addEventListener('pointerleave', function () { clearTimeout(timer); });
+
+    b.addEventListener('focus', function () {
+      if (wide.matches && b.matches(':focus-visible')) select(project);
+    });
+  });
+
+  // The wide layout always shows one project.
+  wide.addEventListener('change', function () {
+    if (wide.matches && !list.querySelector('.is-open')) select(projects[0]);
+  });
+
+  // Pictures in closed projects wait to load. Fetch the small ones once the list is
+  // in use, and leave the two big animations until their project is opened.
+  list.addEventListener('pointerenter', function () {
+    list.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      if (!img.parentNode.querySelector('source[type="image/avif"]')) img.loading = 'eager';
+    });
+  }, { once: true });
 })();
