@@ -440,8 +440,9 @@ a:focus-visible {
     grid-column: 1 / -1;
   }
 
+  /* Columns match the pictures' aspect ratios, so both are the same height. */
   .project-shots {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1600fr 1192fr;
   }
 
   /* Text on the left, the robot on the right. */
