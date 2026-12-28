@@ -20,17 +20,17 @@
   <meta property="og:title" content="Rocco Antoniou" />
   <meta property="og:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
   <meta property="og:url" content="https://roccoantoniou.com/" />
-  <meta property="og:image" content="https://roccoantoniou.com/images/og-image.jpg?v=14" />
+  <meta property="og:image" content="https://roccoantoniou.com/images/og-image.jpg?v=15" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Rocco Antoniou's homepage: a short introduction above a list of projects, with the robot simulator highlighted in cyan and shown in a picture beside it" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Rocco Antoniou" />
   <meta name="twitter:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
-  <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=14" />
+  <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=15" />
   <link rel="preload" href="fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 
 <body>
@@ -60,7 +60,7 @@
           <h3 class="project-name" id="simulator-name"><button type="button" aria-expanded="true" aria-controls="simulator">Software-in-the-loop robot simulator</button></h3>
           <div class="project-panel" id="simulator" role="group" aria-labelledby="simulator-name">
             <figure class="shots">
-              <img src="images/sim-engineer-cube.webp" width="1200" height="675" alt="The simulated engineer robot holding up a yellow cube in its gripper" decoding="async" />
+              <video src="images/sim-engineer-ring.mp4" poster="images/sim-engineer-ring-still.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The simulated engineer robot reaching down to a yellow ring, lifting it off a bent post and folding its arm back in"></video>
             </figure>
             <p class="project-blurb">A simulator for developing and testing CU Robotics' firmware. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model. The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
             <ul class="tags" aria-label="Technologies"><li>C++</li><li>Python</li><li>MuJoCo</li><li>Onshape</li><li>TypeScript</li><li>Docker</li></ul>
@@ -188,7 +188,7 @@
     </footer>
   </main>
 
-  <script src="main.js?v=5" defer></script>
+  <script src="main.js?v=6" defer></script>
   <!-- <script src="artifacts.js?v=2" defer></script> (Artifacts hidden while empty) -->
   <script src="activity.js?v=3" defer></script>
 </body>

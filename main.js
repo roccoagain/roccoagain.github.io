@@ -56,4 +56,22 @@
       if (!img.parentNode.querySelector('source[type="image/avif"]')) img.loading = 'eager';
     });
   }, { once: true });
+
+  // Videos play by themselves, like the other moving pictures, but only while on
+  // screen. They keep their controls if the visitor prefers reduced motion or the
+  // browser won't start them.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (!entry.isIntersecting) return video.pause();
+      video.play().then(function () { video.controls = false; }, function (error) {
+        if (error.name !== 'AbortError') video.controls = true;
+      });
+    });
+  });
+  document.querySelectorAll('.projects video').forEach(function (video) {
+    video.controls = false;
+    watcher.observe(video);
+  });
 })();
