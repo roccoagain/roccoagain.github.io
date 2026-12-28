@@ -112,7 +112,8 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-img {
+img,
+video {
   display: block;
   max-width: 100%;
   height: auto;
@@ -296,7 +297,8 @@ figcaption {
 }
 
 /* full-width pictures */
-.shots img {
+.shots img,
+.shots video {
   width: 100%;
   background: var(--frame);
 }
