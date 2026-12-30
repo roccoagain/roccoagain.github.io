@@ -160,11 +160,19 @@
             <h3 class="project-name">Right Half-Plane audio plugins</h3>
             <ul class="tags" aria-label="Technologies"><li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li></ul>
             <figure class="shots">
-              <img src="images/rhp-damper.webp" width="1200" height="613" alt="Damper: a spectrum with the frequencies being cut shown in pink above it" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/rhp-damper-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/rhp-damper.avif" type="image/avif" />
+                <img src="images/rhp-damper-still.webp" width="1344" height="686" alt="Damper at work: turning up Depth makes pink cuts drop onto the ringing notes in a spectrum, and dragging a band up makes them cut deeper there" loading="lazy" decoding="async" />
+              </picture>
             </figure>
             <p class="project-text">Audio Unit plugins for digital audio workstations. Damper finds harsh, ringing frequencies and turns them down only while they happen.</p>
             <figure class="shots">
-              <img src="images/rhp-clutch.webp" width="1200" height="763" alt="Clutch: a time curve and a volume curve drawn over a waveform, with a row of knobs below" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/rhp-clutch-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/rhp-clutch.avif" type="image/avif" />
+                <img src="images/rhp-clutch-still.webp" width="1344" height="854" alt="Clutch at work: a flat time curve is pulled down into a stop and then a reverse, volume steps are painted below it, and saved patterns are switched" loading="lazy" decoding="async" />
+              </picture>
             </figure>
             <p class="project-text">Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops.</p>
             <p class="project-links"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
@@ -174,9 +182,9 @@
             <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li></ul>
             <figure class="shots">
               <picture>
-                <source srcset="images/deep-dive-still.webp" media="(prefers-reduced-motion: reduce)" />
-                <source srcset="images/deep-dive.avif" type="image/avif" />
-                <img src="images/deep-dive-still.webp" width="1280" height="640" alt="Deep Dive's title screen with its six pixel-art divers, then gameplay: a fight with two bosses, clouds of green gas, and a horde closing in" loading="lazy" decoding="async" />
+                <source srcset="images/deep-dive-still.webp?v=2" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/deep-dive.avif?v=2" type="image/avif" />
+                <img src="images/deep-dive-still.webp?v=2" width="1280" height="640" alt="Deep Dive gameplay: divers cut through hordes in clouds of green gas and fire, then Mako leaps onto a boss and executes it in a burst of slashes" loading="lazy" decoding="async" />
               </picture>
             </figure>
             <p class="project-text">A roguelike inspired by Risk of Rain that runs in the browser. Pick a diver and fight through hordes and bosses.</p>
