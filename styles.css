@@ -225,11 +225,6 @@ figcaption {
   color: var(--text-soft);
 }
 
-/* lede introducing the second half of a section */
-.block-lede.is-mid {
-  margin: 36px 0 12px;
-}
-
 /* ── projects ── */
 /* The sidebar lists look like the output of `tree`: ├── for each, └── for the last. */
 .tree {
@@ -476,7 +471,6 @@ figcaption {
 /* Cells grow to fill the column, down to 9px before the graph scrolls. */
 #activity {
   container-type: inline-size;
-  min-height: calc(100vh - 2 * var(--top)); /* room to scroll to it before GitHub answers */
 }
 
 .graph-wrap,
@@ -537,40 +531,6 @@ figcaption {
 .graph-legend span + .cell,
 .graph-legend .cell + span {
   margin-left: 4px;
-}
-
-.rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.rows li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 24px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.rows:empty {
-  display: none;
-}
-
-.row-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.row-count,
-.row-when {
-  color: var(--text-soft);
-}
-
-.row-count {
-  margin-left: 1ch;
 }
 
 /* ── footer ── */

@@ -1,4 +1,4 @@
-// GitHub contribution graph and recent public activity.
+// GitHub contribution graph.
 (function () {
   var USER = 'roccoagain';
   var PROFILE = 'https://github.com/' + USER;
@@ -39,16 +39,6 @@
 
   function formatDay(date, month) {
     return date.toLocaleDateString(undefined, { month: month, day: 'numeric' });
-  }
-
-  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-  function timeAgo(iso) {
-    var units = [[60, 's'], [60, 'm'], [24, 'h'], [7, 'd'], [4.35, 'w'], [12, 'mo'], [Infinity, 'y']];
-    var n = Math.max(1, (Date.now() - new Date(iso)) / 1000);
-    var i = 0;
-    while (n >= units[i][0]) n /= units[i++][0];
-    return Math.floor(n) + units[i][1] + ' ago';
   }
 
   function showError(id, message) {
@@ -118,65 +108,7 @@
       + ' with ' + best.count + '.';
   }
 
-  var VERBS = {
-    PushEvent: function () { return 'Pushed to'; },
-    PullRequestEvent: function (e) {
-      var merged = e.payload.action === 'closed' && e.payload.pull_request && e.payload.pull_request.merged;
-      return (merged ? 'Merged' : capitalize(e.payload.action)) + ' a pull request in';
-    },
-    IssuesEvent: function (e) { return capitalize(e.payload.action) + ' an issue in'; },
-    IssueCommentEvent: function () { return 'Commented in'; },
-    PullRequestReviewEvent: function () { return 'Reviewed a pull request in'; },
-    CreateEvent: function (e) {
-      return e.payload.ref_type === 'repository' ? 'Created' : 'Created a ' + e.payload.ref_type + ' in';
-    },
-    DeleteEvent: function (e) { return 'Deleted a ' + e.payload.ref_type + ' in'; },
-    WatchEvent: function () { return 'Starred'; },
-    ForkEvent: function () { return 'Forked'; },
-    ReleaseEvent: function () { return 'Published a release in'; }
-  };
-
-  function renderActivity(events) {
-    // Collapse runs of the same action on the same repo into one row.
-    var rows = [];
-    events.forEach(function (e) {
-      if (!VERBS[e.type]) return;
-      var verb = VERBS[e.type](e);
-      var last = rows[rows.length - 1];
-      if (last && last.verb === verb && last.repo === e.repo.name) {
-        last.times++;
-        return;
-      }
-      rows.push({ type: e.type, repo: e.repo.name, at: e.created_at, times: 1, verb: verb });
-    });
-
-    var list = document.getElementById('activity-list');
-    list.textContent = '';
-    rows.slice(0, 8).forEach(function (row) {
-      var pushes = row.type === 'PushEvent' && row.times > 1;
-      var name = el('span', 'row-name', (pushes ? 'Pushed ' + row.times + ' times to' : row.verb) + ' ');
-      name.appendChild(externalLink('https://github.com/' + row.repo, row.repo));
-      if (row.times > 1 && !pushes) name.appendChild(el('span', 'row-count', '×' + row.times));
-      var li = el('li');
-      li.appendChild(name);
-      li.appendChild(el('span', 'row-when', timeAgo(row.at)));
-      list.appendChild(li);
-    });
-
-    var lede = document.getElementById('activity-lede');
-    if (!events.length) {
-      lede.textContent = 'No public activity recently.';
-      return;
-    }
-    var repos = new Set(events.map(function (e) { return e.repo.name; }));
-    lede.textContent = 'Last active ' + timeAgo(events[0].created_at) + ', across ' + repos.size + ' repositories.';
-  }
-
   fetchCached('contrib', 'https://github-contributions-api.jogruber.de/v4/' + USER + '?y=last')
     .then(renderContributions)
     .catch(function () { showError('contrib-lede', "Couldn't load the graph right now. It lives at"); });
-
-  fetchCached('events', 'https://api.github.com/users/' + USER + '/events/public?per_page=100')
-    .then(renderActivity)
-    .catch(function () { showError('activity-lede', "Couldn't reach GitHub right now. Activity lives at"); });
 })();
