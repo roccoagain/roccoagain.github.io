@@ -6,7 +6,7 @@
   <meta name="description" content="Rocco Antoniou — Electrical & Computer Engineering student at the University of Colorado Boulder." />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)" />
   <title>Rocco Antoniou</title>
   <link rel="canonical" href="https://roccoantoniou.com/" />
   <link rel="icon" href="favicon.ico?v=3" sizes="32x32" />
@@ -29,8 +29,7 @@
   <meta name="twitter:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
   <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=15" />
   <link rel="preload" href="fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=52" />
 </head>
 
 <body>
@@ -49,94 +48,130 @@
   <main class="content">
     <section class="intro" id="about">
       <h2 class="visually-hidden">About</h2>
-      <p class="intro-text">I'm Rocco, an electrical and computer engineering student at CU Boulder. As a director at CU Robotics, I lead our software and firmware engineers to bring our robots together. Come see what we're building at <a href="https://curobotics.net" target="_blank" rel="noopener noreferrer">curobotics.net</a>.</p>
+      <p class="intro-text">I'm Rocco, an electrical and computer engineering student at CU Boulder. I also lead software and firmware at CU Robotics. Check out <a href="https://curobotics.net" target="_blank" rel="noopener noreferrer">curobotics.net</a>.</p>
     </section>
 
     <section class="block" id="projects" aria-labelledby="projects-title">
-      <h2 class="block-title" id="projects-title">Projects</h2>
-      <ul class="projects">
-        <li class="project is-open">
-          <h3 class="project-name" id="simulator-name"><button type="button" aria-expanded="true" aria-controls="simulator">Software-in-the-loop robot simulator</button></h3>
-          <div class="project-panel" id="simulator" role="group" aria-labelledby="simulator-name">
-            <figure class="shots">
-              <video src="images/sim-engineer-ring.mp4" poster="images/sim-engineer-ring-still.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The simulated engineer robot reaching down to a yellow ring, lifting it off a bent post and folding its arm back in"></video>
-            </figure>
-            <p class="project-blurb">A simulator for developing and testing CU Robotics' software, firmware, and mechanical designs. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model. The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
+      <div class="projects">
+        <div class="project-side">
+          <div>
+            <h2 class="block-title" id="projects-title">Projects</h2>
+            <!-- main.js fills this list from the projects below -->
+            <nav class="project-index" aria-labelledby="projects-title"></nav>
+          </div>
+          <nav class="accounts" aria-labelledby="accounts-title">
+            <h2 class="block-title" id="accounts-title">Contact</h2>
+            <ul class="tree">
+              <li><a href="mailto:roccoantoniou@gmail.com">Email</a></li>
+              <li><a href="https://github.com/roccoagain" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/roccoantoniou" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+        <ul class="project-list">
+          <li class="project" id="simulator" data-group="CU Robotics">
+            <h3 class="project-name">Software-in-the-loop robot simulator</h3>
             <ul class="tags" aria-label="Technologies"><li>C++</li><li>Python</li><li>MuJoCo</li><li>Onshape</li><li>TypeScript</li><li>Docker</li></ul>
-            <p class="project-links"><span>Private repo</span></p>
+            <figure class="shots">
+              <picture>
+                <source srcset="images/sim-ring-pickup-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <img src="images/sim-ring-pickup.webp" width="1280" height="720" alt="The simulated engineer robot grabbing a yellow ring with its claw and lifting it off a bent post in 1.42 seconds, then the same grab replayed at quarter speed" decoding="async" />
+              </picture>
+              <figcaption>The engineer robot lifting a ring off a post in 1.42 seconds, then again at quarter speed</figcaption>
+            </figure>
+            <p class="project-text">A simulator for developing and testing CU Robotics' software, firmware, and mechanical designs. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model.</p>
             <figure class="shots">
               <img src="images/sim-field.webp" width="1600" height="670" alt="The simulated competition field from above in the dark, with six robots spread across it, some of them firing glowing projectiles" loading="lazy" decoding="async" />
               <figcaption>Our robots on the ARC Robotics 2027 field, in the simulator</figcaption>
             </figure>
-          </div>
-        </li>
-        <li class="project">
-          <h3 class="project-name" id="firmware-name"><button type="button" aria-expanded="false" aria-controls="firmware">CU Robotics firmware</button></h3>
-          <div class="project-panel" id="firmware" role="group" aria-labelledby="firmware-name">
+            <p class="project-text">The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
+            <figure class="shots">
+              <video src="images/sim-parking.mp4" poster="images/sim-parking-still.webp" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="The simulated engineer robot lining itself up with a green square around a post, from six starting positions, beside its camera view and the position it works out"></video>
+              <figcaption>The engineer robot parking itself by camera, from six starting positions</figcaption>
+            </figure>
+            <p class="project-links"><span>Private repo</span></p>
+          </li>
+          <li class="project" id="firmware" data-group="CU Robotics">
+            <h3 class="project-name">Robot firmware</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li></ul>
             <figure class="frame">
               <picture>
-                <source srcset="images/gerald-still.webp" media="(prefers-reduced-motion: reduce)" />
-                <source srcset="images/gerald.avif" type="image/avif" />
-                <img src="images/gerald-still.webp" width="800" height="830" alt="3D render of Gerald, a round four-wheeled robot, spinning its chassis while its turret swings between targets and holds its aim" loading="lazy" decoding="async" />
+                <source srcset="images/gerald-still.webp?v=2" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/gerald.avif?v=2" type="image/avif" />
+                <img src="images/gerald-still.webp?v=2" width="800" height="834" alt="3D render of Gerald, a round four-wheeled robot, spinning its chassis while its turret holds still" loading="lazy" decoding="async" />
               </picture>
               <figcaption>Gerald, CU Robotics' standard robot</figcaption>
             </figure>
-            <p class="project-blurb">The firmware that runs our competition robots on a Teensy 4.1. For the engineer robot, I program the drivers for the motors in its arm. I wrote one of the two CAN motor drivers and reworked the other, so the firmware can command torque and read back each motor's speed and position. I'm also writing the arm's control code, which accounts for its linkages and holds it up against gravity.</p>
-            <p class="project-blurb">For all our robots, I updated the match referee link to the 2026 protocol and added drawing on the driver's screen, wrote a profiler for timing sections of code, and reworked the safety checks so the log shows why a robot was stopped. I also look after the build system and set up the CI that builds and tests every pull request.</p>
-            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li></ul>
-            <p class="project-links"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
-            <figure class="strip">
+            <p class="project-text">The firmware that runs our competition robots on a Teensy 4.1. For the engineer robot, I program the drivers for the motors in its arm. I wrote one of the two CAN motor drivers and reworked the other, so the firmware can command torque and read back each motor's speed and position. I'm also writing the arm's control code, which accounts for its linkages and holds it up against gravity.</p>
+            <figure class="frame is-board">
               <img src="images/teensy-4.1.webp" width="800" height="226" alt="A Teensy 4.1 microcontroller board seen from above" loading="lazy" decoding="async" />
               <figcaption>Teensy 4.1</figcaption>
             </figure>
-          </div>
-        </li>
-        <li class="project">
-          <h3 class="project-name" id="amp-hardware-name"><button type="button" aria-expanded="false" aria-controls="amp-hardware">Neural guitar amp hardware</button></h3>
-          <div class="project-panel" id="amp-hardware" role="group" aria-labelledby="amp-hardware-name">
-            <figure class="frame is-pair">
+            <p class="project-text">For all our robots, I updated the match referee link to the 2026 protocol and added drawing on the driver's screen, wrote a profiler for timing sections of code, and reworked the safety checks so the log shows why a robot was stopped. I also look after the build system and set up the CI that builds and tests every pull request.</p>
+            <p class="project-links"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="claw" data-group="CU Robotics">
+            <h3 class="project-name">Robot claw</h3>
+            <ul class="tags" aria-label="Technologies"><li>CAD</li><li>Mechanical design</li><li>Carbon fiber</li><li>Claude</li></ul>
+            <figure class="frame">
+              <picture>
+                <source srcset="images/claw-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <img src="images/claw.webp" width="800" height="732" alt="3D render of a two-jaw claw turning in place, with black carbon fiber plates and jaws, silver metal links and gears, and an orange spring across the top" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>The claw, rendered from its CAD model</figcaption>
+            </figure>
+            <p class="project-text">A two-jaw claw that I designed with Claude. It goes on the end of a CU Robotics robot's arm, to pick up and move objects. The side plates and jaws are carbon fiber, and the links are aluminum.</p>
+            <figure class="shots">
+              <img src="images/claw-mechanism.webp" width="1600" height="700" alt="Close-up of the top of the claw: the orange spring stretched between two metal links, above a gear, push bars and a black carbon fiber plate" loading="lazy" decoding="async" />
+              <figcaption>The spring, gear and push bars</figcaption>
+            </figure>
+            <p class="project-text">One motor drives both jaws through a gear and a pair of push bars. Each jaw hangs from a parallel linkage, so the jaws stay at the same angle as they open and close, and a spring across the top pulls them open.</p>
+          </li>
+          <li class="project" id="amp-hardware" data-group="Capstone">
+            <h3 class="project-name">Neural guitar amp hardware</h3>
+            <ul class="tags" aria-label="Technologies"><li>KiCad</li><li>PCB design</li><li>Analog audio</li><li>Op-amps</li></ul>
+            <figure class="frame">
               <img src="images/amp-audio-board-angle.webp" width="1000" height="641" alt="Angled 3D render of the amp's rev 2 audio board, with the Daisy Seed, audio jacks and screw terminals" loading="lazy" decoding="async" />
-              <img src="images/amp-audio-board-top.webp" width="1000" height="785" alt="Top-down 3D render of the rev 2 audio board" loading="lazy" decoding="async" />
               <figcaption>Daisy Seed3 carrier board (rev 2)</figcaption>
             </figure>
-            <p class="project-blurb">Circuit boards for my capstone team's portable guitar amp, which uses neural networks to sound like real amps. I designed the audio board, which takes in the guitar, carries the Daisy Seed audio processor and drives the headphones.</p>
-            <ul class="tags" aria-label="Technologies"><li>KiCad</li><li>PCB design</li><li>Analog audio</li><li>Op-amps</li></ul>
+            <p class="project-text">Circuit boards for my capstone team's portable guitar amp, which uses neural networks to sound like real amps.</p>
+            <figure class="frame">
+              <img src="images/amp-audio-board-top.webp" width="1000" height="785" alt="Top-down 3D render of the rev 2 audio board" loading="lazy" decoding="async" />
+              <figcaption>The same board from above</figcaption>
+            </figure>
+            <p class="project-text">I designed the audio board, which takes in the guitar, carries the Daisy Seed audio processor and drives the headphones.</p>
             <p class="project-links"><a href="https://github.com/B1narySolutions/amp-hardware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
-          </div>
-        </li>
-        <li class="project">
-          <h3 class="project-name" id="amp-firmware-name"><button type="button" aria-expanded="false" aria-controls="amp-firmware">Neural guitar amp firmware</button></h3>
-          <div class="project-panel" id="amp-firmware" role="group" aria-labelledby="amp-firmware-name">
+          </li>
+          <li class="project" id="amp-firmware" data-group="Capstone">
+            <h3 class="project-name">Neural guitar amp firmware</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Daisy Seed</li><li>Real-time DSP</li><li>Neural amp modeling</li></ul>
             <figure class="frame is-chart">
               <img src="images/amp-firmware-waveforms.svg?v=3" width="388" height="352" alt="Stacked waveforms of one note getting louder: a clean sine wave in, and the different distorted shapes that five amp models turn it into" loading="lazy" decoding="async" />
               <figcaption>One note, louder from top to bottom, run through the firmware's five amp models</figcaption>
             </figure>
-            <p class="project-blurb">Firmware for the same amp. It runs Neural Amp Modeler (NAM) models of five real guitar amps in real time at 48 kHz, plus effects and a touchscreen.</p>
-            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Daisy Seed</li><li>Real-time DSP</li><li>Neural amp modeling</li></ul>
-            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
-            <figure class="strip">
+            <p class="project-text">Firmware for the same amp. It runs Neural Amp Modeler (NAM) models of five real guitar amps in real time at 48 kHz, plus effects and a touchscreen.</p>
+            <figure class="frame is-board">
               <img src="images/daisy-seed3.webp" width="800" height="269" alt="A Daisy Seed3 audio processor board seen from above" loading="lazy" decoding="async" />
               <figcaption>Daisy Seed3 (photo: Electrosmith)</figcaption>
             </figure>
-          </div>
-        </li>
-        <li class="project">
-          <h3 class="project-name" id="plugins-name"><button type="button" aria-expanded="false" aria-controls="plugins">Right Half-Plane audio plugins</button></h3>
-          <div class="project-panel" id="plugins" role="group" aria-labelledby="plugins-name">
+            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="plugins">
+            <h3 class="project-name">Right Half-Plane audio plugins</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li></ul>
             <figure class="shots">
               <img src="images/rhp-damper.webp" width="1200" height="613" alt="Damper: a spectrum with the frequencies being cut shown in pink above it" loading="lazy" decoding="async" />
             </figure>
-            <p class="project-blurb">Audio Unit plugins for digital audio workstations. Damper finds harsh, ringing frequencies and turns them down only while they happen. Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops.</p>
-            <ul class="tags" aria-label="Technologies"><li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li></ul>
-            <p class="project-links"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+            <p class="project-text">Audio Unit plugins for digital audio workstations. Damper finds harsh, ringing frequencies and turns them down only while they happen.</p>
             <figure class="shots">
               <img src="images/rhp-clutch.webp" width="1200" height="763" alt="Clutch: a time curve and a volume curve drawn over a waveform, with a row of knobs below" loading="lazy" decoding="async" />
             </figure>
-          </div>
-        </li>
-        <li class="project">
-          <h3 class="project-name" id="deep-dive-name"><button type="button" aria-expanded="false" aria-controls="deep-dive">Deep Dive</button></h3>
-          <div class="project-panel" id="deep-dive" role="group" aria-labelledby="deep-dive-name">
+            <p class="project-text">Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops.</p>
+            <p class="project-links"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="deep-dive">
+            <h3 class="project-name">Deep Dive</h3>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li></ul>
             <figure class="shots">
               <picture>
                 <source srcset="images/deep-dive-still.webp" media="(prefers-reduced-motion: reduce)" />
@@ -144,12 +179,12 @@
                 <img src="images/deep-dive-still.webp" width="1280" height="640" alt="Deep Dive's title screen with its six pixel-art divers, then gameplay: a fight with two bosses, clouds of green gas, and a horde closing in" loading="lazy" decoding="async" />
               </picture>
             </figure>
-            <p class="project-blurb">A roguelike inspired by Risk of Rain that runs in the browser. Pick a diver and fight through hordes and bosses. The pixel-art renderer is written directly in WebGL, the maps are randomly generated, and all the sound and music is synthesized in code.</p>
-            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li></ul>
+            <p class="project-text">A roguelike inspired by Risk of Rain that runs in the browser. Pick a diver and fight through hordes and bosses.</p>
+            <p class="project-text">The pixel-art renderer is written directly in WebGL, the maps are randomly generated, and all the sound and music is synthesized in code.</p>
             <p class="project-links"><a href="https://roccoantoniou.com/deep-dive/" target="_blank" rel="noopener noreferrer">Play in your browser ↗</a> <a href="https://github.com/roccoagain/deep-dive" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
-          </div>
-        </li>
-      </ul>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <section class="block" id="activity">
@@ -177,7 +212,7 @@
     </footer>
   </main>
 
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=13" defer></script>
   <script src="activity.js?v=3" defer></script>
 </body>
 </html>

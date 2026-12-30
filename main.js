@@ -1,61 +1,95 @@
-// The project index. On wide screens it is a list with the chosen project beside
-// it, picked by pointing, focusing or clicking. On narrow ones each project opens
-// under its own name. Without JavaScript every project is simply shown.
+// Lists the projects in the sidebar, marks the one being read, scrolls to them,
+// and plays the videos.
 (function () {
-  var HOVER_DELAY = 90; // so crossing the list on the way to a panel doesn't switch it
+  var projects = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  var queued = false;
 
-  var list = document.querySelector('.projects');
-  var projects = Array.prototype.slice.call(list.querySelectorAll('.project'));
-  var wide = window.matchMedia('(min-width: 960px)');
-  var timer;
+  // One link per project, made from its id and title. Neighbours with the same
+  // data-group are nested under that name, which links to the first of them.
+  var tree = document.createElement('ul');
+  var group, groupList;
+  tree.className = 'tree';
 
-  function button(project) { return project.querySelector('button'); }
-
-  function setOpen(project, open) {
-    project.classList.toggle('is-open', open);
-    button(project).setAttribute('aria-expanded', String(open));
+  function add(list, text, id) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.textContent = text;
+    a.href = '#' + id;
+    li.appendChild(a);
+    list.appendChild(li);
+    return a;
   }
 
-  function select(project) {
-    clearTimeout(timer);
-    projects.forEach(function (p) { setOpen(p, p === project); });
+  var links = projects.map(function (project) {
+    if (project.dataset.group !== group) {
+      group = project.dataset.group;
+      if (group) {
+        groupList = document.createElement('ul');
+        add(tree, group, project.id).parentNode.appendChild(groupList);
+      }
+    }
+    return add(group ? groupList : tree, project.querySelector('.project-name').textContent, project.id);
+  });
+  document.querySelector('.project-index').appendChild(tree);
+
+  // The current project is the last one whose title has come near the top.
+  function mark() {
+    queued = false;
+    var line = Math.min(200, window.innerHeight / 3);
+    var current = 0;
+    projects.forEach(function (p, i) { if (p.getBoundingClientRect().top <= line) current = i; });
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
 
-  projects.forEach(function (project) {
-    var b = button(project);
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(mark);
+  }
 
-    b.addEventListener('click', function () {
-      if (wide.matches) return select(project);
-      // Closing a project above moves the page, so hold the tapped name still.
-      var top = b.getBoundingClientRect().top;
-      select(project.classList.contains('is-open') ? null : project);
-      window.scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' });
-    });
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  mark();
 
-    b.addEventListener('pointerenter', function (e) {
-      if (!wide.matches || e.pointerType !== 'mouse') return;
-      clearTimeout(timer);
-      timer = setTimeout(select, HOVER_DELAY, project);
-    });
-    b.addEventListener('pointerleave', function () { clearTimeout(timer); });
+  // Links within the page glide to their target in the same short time, however far
+  // it is. The browser then makes the real jump, which sets the exact position.
+  var GLIDE = 250; // milliseconds
+  var gliding;
 
-    b.addEventListener('focus', function () {
-      if (wide.matches && b.matches(':focus-visible')) select(project);
+  function stop() { cancelAnimationFrame(gliding); }
+
+  function glide(target) {
+    var from = window.scrollY;
+    var margin = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var begin;
+    stop();
+    gliding = requestAnimationFrame(function step(now) {
+      begin = begin || now;
+      var t = (now - begin) / GLIDE;
+      if (t >= 1) {
+        location.hash = target.id;
+        target.scrollIntoView();
+        return;
+      }
+      var to = window.scrollY + target.getBoundingClientRect().top - margin;
+      window.scrollTo(0, from + (to - from) * (1 - Math.pow(1 - t, 3)));
+      gliding = requestAnimationFrame(step);
     });
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    glide(document.querySelector(link.getAttribute('href')));
   });
-
-  // The wide layout always shows one project.
-  wide.addEventListener('change', function () {
-    if (wide.matches && !list.querySelector('.is-open')) select(projects[0]);
-  });
-
-  // Pictures in closed projects wait to load. Fetch the small ones once the list is
-  // in use, and leave the two big animations until their project is opened.
-  list.addEventListener('pointerenter', function () {
-    list.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
-      if (!img.parentNode.querySelector('source[type="image/avif"]')) img.loading = 'eager';
-    });
-  }, { once: true });
+  // Scrolling by hand takes over straight away.
+  window.addEventListener('wheel', stop, { passive: true });
+  window.addEventListener('touchstart', stop, { passive: true });
 
   // Videos play by themselves, like the other moving pictures, but only while on
   // screen. They keep their controls if the visitor prefers reduced motion or the

@@ -30,7 +30,7 @@
 :root {
   color-scheme: light dark;
 
-  /* White in light mode, black in dark mode, with cyan for what is selected or
+  /* White in light mode, dark grey in dark mode, with cyan for what is selected or
      can be followed. */
   --paper: #fff;
   --line: #0a0a0a;
@@ -47,21 +47,22 @@
   --cell-3: #00a5bd;
   --cell-4: #00616f;
 
+  --top: 24px;
   --gutter: max(clamp(20px, 5.5vw, 80px), calc((100vw - 1440px) / 2));
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #000;
+    --paper: #101112;
     --line: #4a5356;
-    --frame: #0d1214;
+    --frame: #1b1e1f;
     --text: #fff;
     --text-soft: #aab6b9;
     --link: #4fd8ea;
     --link-hover: #fff;
     --select: rgba(0, 200, 225, 0.45);
-    --cell-0: #161c1e;
+    --cell-0: #202425;
     --cell-1: #0a3841;
     --cell-2: #0b6675;
     --cell-3: #00a5bd;
@@ -73,8 +74,10 @@
   box-sizing: border-box;
 }
 
+/* Every link within the page stops with its target this far from the top. Give a
+   target no padding or margin of its own above its first line, and it lands right. */
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: var(--top);
 }
 
 ::selection {
@@ -228,67 +231,115 @@ figcaption {
 }
 
 /* ── projects ── */
-.projects {
+/* The sidebar lists look like the output of `tree`: ├── for each, └── for the last. */
+.tree {
+  --row: 44px;
+}
+
+.tree,
+.tree ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
 
-.project-name {
-  font: inherit;
+.project-side .block-title {
+  padding-bottom: 4px;
 }
 
-.project-name button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  min-height: 58px;
-  padding: 10px 14px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
+.tree li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.tree li::before,
+.tree li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  background: var(--text-soft);
+}
+
+.tree li::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.tree li:last-child::before {
+  bottom: auto;
+  height: calc(var(--row) / 2);
+}
+
+.tree li::after {
+  top: calc(var(--row) / 2);
+  width: 15px;
+  height: 1px;
+}
+
+.tree a {
+  display: block;
+  width: fit-content;
+  padding: calc((var(--row) - 1.4em) / 2) 6px;
   color: inherit;
-  font: inherit;
-  font-size: 17px;
   line-height: 1.4;
   letter-spacing: -0.02em;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
 }
 
-.project-name button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -5px;
+.tree a:hover {
+  color: var(--link);
 }
 
-.js .is-open .project-name button {
-  background: var(--accent);
-  color: #0a0a0a;
+.tree a:focus-visible {
+  outline-offset: -2px;
 }
 
-.js .is-open .project-name button::after {
-  content: "↓";
-}
-
-.project-panel {
-  padding: 20px 0 36px;
-}
-
-.js .project:not(.is-open) .project-panel {
+/* The same links are in the top bar and footer, so this is only for the sidebar. */
+.accounts {
   display: none;
 }
 
-.project-panel figure:first-child {
-  margin-bottom: 20px;
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+  margin-top: 40px;
 }
 
-/* a second picture, below the text */
-.project-panel .project-links + figure {
+/* The space between projects goes below each one, so a link lands on the title. */
+.project:not(:last-child) {
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* the group it belongs to, if any */
+.project[data-group]::before {
+  content: attr(data-group);
+  color: var(--text-soft);
+}
+
+.project-name {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* Each project reads as an article: pictures and text in turn, all one width. */
+.project-text {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.project > figure,
+.project-text {
+  margin-top: 24px;
+}
+
+.project-text + .project-text {
   margin-top: 16px;
 }
 
@@ -314,39 +365,28 @@ figcaption {
 }
 
 .frame figcaption {
-  grid-column: 1 / -1;
   text-align: center;
 }
 
-.frame img {
-  width: auto;
-  max-height: 400px;
+/* sized without waiting for the picture, so links to projects land in place */
+.frame picture {
+  width: 100%;
 }
 
-.frame.is-pair {
-  grid-template-columns: 1fr 1fr;
+.frame img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
 }
 
 .frame.is-chart img {
-  width: 388px;
+  width: min(100%, 440px);
   max-height: none;
 }
 
 /* the chip a project runs on */
-.strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-}
-
-.strip img {
-  width: 200px;
-}
-
-.project-blurb {
-  max-width: 68ch;
-  margin-bottom: 10px;
+.frame.is-board img {
+  width: min(100%, 480px);
 }
 
 .tags {
@@ -354,7 +394,7 @@ figcaption {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1ch;
-  margin: 0 0 8px;
+  margin: 0;
   padding: 0;
   font-size: 14px;
   color: var(--link);
@@ -368,6 +408,7 @@ figcaption {
   display: flex;
   flex-wrap: wrap;
   column-gap: 28px;
+  margin-top: 12px;
   color: var(--text-soft);
 }
 
@@ -385,37 +426,49 @@ figcaption {
   color: var(--link);
 }
 
-/* Names on the left, the open project on the right. The last row takes up the
-   height the panel needs beyond the names. */
+/* The list stays in view on the left while the projects scroll past. */
 @media (min-width: 960px) {
-  .js .projects {
+  .projects {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    grid-template-rows: repeat(6, auto) 1fr;
-    column-gap: 56px;
-    border-top: 0;
+    grid-template-columns: min(360px, 32%) minmax(0, 1fr);
+    column-gap: clamp(48px, 7vw, 112px);
+    align-items: start;
   }
 
-  .js .project {
-    display: contents;
+  .project-list {
+    margin-top: 0;
+    max-width: 680px;
   }
 
-  .js .project-name {
-    grid-column: 1;
+  /* as tall as the sidebar, so it isn't pushed off the top at the last project */
+  .project:last-child {
+    min-height: calc(100vh - 2 * var(--top));
   }
 
-  .js .project:first-child .project-name {
-    border-top: 1px solid var(--line);
+  /* projects at the top of the window, accounts at the bottom */
+  .project-side {
+    position: sticky;
+    top: var(--top);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    height: calc(100vh - 2 * var(--top));
+    overflow-y: auto;
   }
 
-  .js .is-open .project-name button::after {
-    content: "→";
+  .accounts {
+    display: block;
   }
 
-  .js .project-panel {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    padding: 0;
+  .tree {
+    --row: 28px;
+    font-size: 14px;
+  }
+
+  .tree a[aria-current] {
+    background: var(--accent);
+    color: #0a0a0a;
   }
 }
 
@@ -423,6 +476,7 @@ figcaption {
 /* Cells grow to fill the column, down to 9px before the graph scrolls. */
 #activity {
   container-type: inline-size;
+  min-height: calc(100vh - 2 * var(--top)); /* room to scroll to it before GitHub answers */
 }
 
 .graph-wrap,
@@ -536,10 +590,4 @@ figcaption {
   flex-wrap: wrap;
   align-items: center;
   column-gap: 28px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
