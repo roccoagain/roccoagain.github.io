@@ -1,0 +1,553 @@
+/* IBM Plex Mono, self-hosted from IBM's official split files (OFL, see fonts/IBM-Plex-OFL.txt). */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/IBMPlexMono-Regular-Latin1.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00A3, U+00A4-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+2074, U+20AC, U+2122, U+2212, U+FB01-FB02;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  src: url("fonts/IBMPlexMono-SemiBold-Latin1.woff2") format("woff2");
+  unicode-range: U+0000, U+000D, U+0020-007E, U+00A0-00A3, U+00A4-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+2074, U+20AC, U+2122, U+2212, U+FB01-FB02;
+  font-display: swap;
+}
+
+/* arrows (↗ ← →) and other symbols */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/IBMPlexMono-Regular-Pi.woff2") format("woff2");
+  unicode-range: U+0E3F, U+2032-2033, U+2070, U+2075-2079, U+2080-2081, U+2083, U+2085-2089, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* White in light mode, dark grey in dark mode, with cyan for what is selected or
+     can be followed. */
+  --paper: #fff;
+  --line: #0a0a0a;
+  --frame: #eef3f4;
+  --text: #0a0a0a;
+  --text-soft: #4c5659;
+  --link: #006d7d;
+  --link-hover: #0a0a0a;
+  --accent: #00cfe8;
+  --select: rgba(0, 200, 225, 0.3);
+  --cell-0: #e9eeef;
+  --cell-1: #a5ecf5;
+  --cell-2: #4fd8ea;
+  --cell-3: #00a5bd;
+  --cell-4: #00616f;
+
+  --top: 24px;
+  --gutter: max(clamp(20px, 5.5vw, 80px), calc((100vw - 1440px) / 2));
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101112;
+    --line: #4a5356;
+    --frame: #1b1e1f;
+    --text: #fff;
+    --text-soft: #aab6b9;
+    --link: #4fd8ea;
+    --link-hover: #fff;
+    --select: rgba(0, 200, 225, 0.45);
+    --cell-0: #202425;
+    --cell-1: #0a3841;
+    --cell-2: #0b6675;
+    --cell-3: #00a5bd;
+    --cell-4: #8beef9;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Every link within the page stops with its target this far from the top. Give a
+   target no padding or margin of its own above its first line, and it lands right. */
+html {
+  scroll-padding-top: var(--top);
+}
+
+::selection {
+  background: var(--select);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 15px/1.6 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 20px;
+  z-index: 1;
+  padding: 12px 16px;
+  background: var(--accent);
+  color: #0a0a0a;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ── top bar ── */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 40px;
+  padding: 10px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.topbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(14px, 2vw, 28px);
+}
+
+.topbar-links a,
+.colophon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration-color: transparent;
+}
+
+.topbar-links a:hover,
+.colophon a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 480px) {
+  .topbar-links {
+    column-gap: 12px;
+    font-size: 13px;
+  }
+}
+
+/* ── content ── */
+.content {
+  padding: 0 var(--gutter);
+}
+
+.intro {
+  padding: clamp(36px, 4vw, 56px) 0 clamp(40px, 4.2vw, 60px);
+}
+
+.intro-text {
+  max-width: 62ch;
+  font-size: clamp(18px, 1.75vw, 25px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.block + .block {
+  margin-top: 72px;
+}
+
+.block-title {
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.block-lede {
+  margin-bottom: 20px;
+  color: var(--text-soft);
+}
+
+/* ── projects ── */
+/* The sidebar lists look like the output of `tree`: ├── for each, └── for the last. */
+.tree {
+  --row: 44px;
+}
+
+.tree,
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-side .block-title {
+  padding-bottom: 4px;
+}
+
+.tree li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.tree li::before,
+.tree li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  background: var(--text-soft);
+}
+
+.tree li::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.tree li:last-child::before {
+  bottom: auto;
+  height: calc(var(--row) / 2);
+}
+
+.tree li::after {
+  top: calc(var(--row) / 2);
+  width: 15px;
+  height: 1px;
+}
+
+.tree a {
+  display: block;
+  width: fit-content;
+  padding: calc((var(--row) - 1.4em) / 2) 6px;
+  color: inherit;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.tree a:hover {
+  color: var(--link);
+}
+
+.tree a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The same links are in the top bar and footer, so this is only for the sidebar. */
+.accounts {
+  display: none;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0;
+  margin-top: 40px;
+}
+
+/* The space between projects goes below each one, so a link lands on the title. */
+.project:not(:last-child) {
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* the group it belongs to, if any */
+.project[data-group]::before {
+  content: attr(data-group);
+  color: var(--text-soft);
+}
+
+.project-name {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/* Each project reads as an article: pictures and text in turn, all one width. */
+.project-text {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.project > figure,
+.project-text {
+  margin-top: 24px;
+}
+
+.project-text + .project-text {
+  margin-top: 16px;
+}
+
+.shots figcaption {
+  margin-top: 8px;
+}
+
+/* full-width pictures */
+.shots img,
+.shots video {
+  width: 100%;
+  background: var(--frame);
+}
+
+/* cut-out renders and diagrams, centered on a tint */
+.frame {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+  background: var(--frame);
+}
+
+.frame figcaption {
+  text-align: center;
+}
+
+/* sized without waiting for the picture, so links to projects land in place */
+.frame picture {
+  width: 100%;
+}
+
+.frame img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.frame.is-chart img {
+  width: min(100%, 440px);
+  max-height: none;
+}
+
+/* the chip a project runs on */
+.frame.is-board img {
+  width: min(100%, 480px);
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1ch;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--link);
+}
+
+.tags li:not(:last-child)::after {
+  content: ",";
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin-top: 12px;
+  color: var(--text-soft);
+}
+
+.project-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.project-links a {
+  color: var(--text);
+}
+
+.project-links a:hover {
+  color: var(--link);
+}
+
+/* The list stays in view on the left while the projects scroll past. */
+@media (min-width: 960px) {
+  .projects {
+    display: grid;
+    grid-template-columns: min(360px, 32%) minmax(0, 1fr);
+    column-gap: clamp(48px, 7vw, 112px);
+    align-items: start;
+  }
+
+  .project-list {
+    margin-top: 0;
+    max-width: 680px;
+  }
+
+  /* as tall as the sidebar, so it isn't pushed off the top at the last project */
+  .project:last-child {
+    min-height: calc(100vh - 2 * var(--top));
+  }
+
+  /* projects at the top of the window, accounts at the bottom */
+  .project-side {
+    position: sticky;
+    top: var(--top);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    height: calc(100vh - 2 * var(--top));
+    overflow-y: auto;
+  }
+
+  .accounts {
+    display: block;
+  }
+
+  .tree {
+    --row: 28px;
+    font-size: 14px;
+  }
+
+  .tree a[aria-current] {
+    background: var(--accent);
+    color: #0a0a0a;
+  }
+}
+
+/* ── activity ── */
+/* Cells grow to fill the column, down to 9px before the graph scrolls. */
+#activity {
+  container-type: inline-size;
+}
+
+.graph-wrap,
+.graph-legend {
+  --gap: 3px;
+  --cell: max(9px, min(22px, calc((100cqw - 52 * var(--gap)) / 53)));
+}
+
+.graph-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.graph-months {
+  display: grid;
+  grid-template-columns: repeat(53, var(--cell));
+  gap: var(--gap);
+  width: max-content;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.graph {
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell);
+  gap: var(--gap);
+  width: max-content;
+  min-height: calc(7 * var(--cell) + 6 * var(--gap));
+}
+
+.cell {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--cell-0);
+}
+
+.cell.pad { visibility: hidden; }
+.cell.l1 { background: var(--cell-1); }
+.cell.l2 { background: var(--cell-2); }
+.cell.l3 { background: var(--cell-3); }
+.cell.l4 { background: var(--cell-4); }
+
+.graph-legend {
+  max-width: calc(53 * var(--cell) + 52 * var(--gap)); /* lines up with the graph */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.graph-legend span + .cell,
+.graph-legend .cell + span {
+  margin-left: 4px;
+}
+
+/* ── footer ── */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 28px;
+  margin-top: 64px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 28px;
+}

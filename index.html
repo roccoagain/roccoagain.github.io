@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Rocco Antoniou — Electrical & Computer Engineering student at the University of Colorado Boulder." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)" />
+  <title>Rocco Antoniou</title>
+  <link rel="canonical" href="https://roccoantoniou.com/" />
+  <link rel="icon" href="favicon.ico?v=3" sizes="32x32" />
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon-192.png?v=3" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rocco Antoniou" />
+  <meta property="og:title" content="Rocco Antoniou" />
+  <meta property="og:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
+  <meta property="og:url" content="https://roccoantoniou.com/" />
+  <meta property="og:image" content="https://roccoantoniou.com/images/og-image.jpg?v=15" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rocco Antoniou's homepage: a short introduction above a list of projects, with the robot simulator highlighted in cyan and shown in a picture beside it" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rocco Antoniou" />
+  <meta name="twitter:description" content="Electrical & Computer Engineering student at the University of Colorado Boulder." />
+  <meta name="twitter:image" content="https://roccoantoniou.com/images/og-image.jpg?v=15" />
+  <link rel="preload" href="fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=53" />
+</head>
+
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+  <header class="topbar" id="top">
+    <h1 class="topbar-name">Rocco Antoniou</h1>
+    <nav class="topbar-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#activity">Activity</a>
+      <a href="mailto:roccoantoniou@gmail.com">Email</a>
+      <a href="https://github.com/roccoagain" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="intro" id="about">
+      <h2 class="visually-hidden">About</h2>
+      <p class="intro-text">I'm Rocco, an electrical and computer engineering student at CU Boulder. I also lead software and firmware at CU Robotics. Check out <a href="https://curobotics.net" target="_blank" rel="noopener noreferrer">curobotics.net</a>.</p>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <div class="projects">
+        <div class="project-side">
+          <div>
+            <h2 class="block-title" id="projects-title">Projects</h2>
+            <!-- main.js fills this list from the projects below -->
+            <nav class="project-index" aria-labelledby="projects-title"></nav>
+          </div>
+          <nav class="accounts" aria-labelledby="accounts-title">
+            <h2 class="block-title" id="accounts-title">Contact</h2>
+            <ul class="tree">
+              <li><a href="mailto:roccoantoniou@gmail.com">Email</a></li>
+              <li><a href="https://github.com/roccoagain" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/roccoantoniou" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
+        <ul class="project-list">
+          <li class="project" id="simulator" data-group="CU Robotics">
+            <h3 class="project-name">Software-in-the-loop robot simulator</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Python</li><li>MuJoCo</li><li>Onshape</li><li>TypeScript</li><li>Docker</li></ul>
+            <figure class="shots">
+              <img src="images/sim-engineer-claw-cube.webp" width="1600" height="900" alt="The simulated engineer robot with its arm raised, holding a yellow cube in its claw" decoding="async" />
+              <figcaption>The engineer robot holding a cube, in the simulator</figcaption>
+            </figure>
+            <p class="project-text">A simulator for developing and testing CU Robotics' software, firmware, and mechanical designs. Competition deadlines meant writing the engineer robot's firmware before the robot was built, so we developed its arm and drive controls on a simulated version made from its Onshape CAD model.</p>
+            <figure class="shots">
+              <img src="images/sim-field.webp" width="1600" height="670" alt="The simulated competition field from above in the dark, with six robots spread across it, some of them firing glowing projectiles" loading="lazy" decoding="async" />
+              <figcaption>Our robots on the ARC Robotics 2027 field, in the simulator</figcaption>
+            </figure>
+            <p class="project-text">The simulator compiles the firmware's real control code and runs it on a computer, where it reads simulated sensors and drives simulated motors in MuJoCo physics. We can drive the robot around the competition field in the browser and compare what the firmware thinks is happening with what really is.</p>
+            <p class="project-links"><span>Private repo</span></p>
+          </li>
+          <li class="project" id="firmware" data-group="CU Robotics">
+            <h3 class="project-name">Robot firmware</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Teensy 4.1</li><li>CAN</li><li>Make</li><li>CI</li></ul>
+            <figure class="frame">
+              <picture>
+                <source srcset="images/gerald-still.webp?v=2" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/gerald.avif?v=2" type="image/avif" />
+                <img src="images/gerald-still.webp?v=2" width="800" height="834" alt="3D render of Gerald, a round four-wheeled robot, spinning its chassis while its turret holds still" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>Gerald, CU Robotics' standard robot</figcaption>
+            </figure>
+            <p class="project-text">The firmware that runs our competition robots on a Teensy 4.1. For the engineer robot, I program the drivers for the motors in its arm. I wrote one of the two CAN motor drivers and reworked the other, so the firmware can command torque and read back each motor's speed and position. I'm also writing the arm's control code, which accounts for its linkages and holds it up against gravity.</p>
+            <figure class="frame is-board">
+              <img src="images/teensy-4.1.webp" width="800" height="226" alt="A Teensy 4.1 microcontroller board seen from above" loading="lazy" decoding="async" />
+              <figcaption>Teensy 4.1</figcaption>
+            </figure>
+            <p class="project-text">For all our robots, I updated the match referee link to the 2026 protocol and added drawing on the driver's screen, wrote a profiler for timing sections of code, and reworked the safety checks so the log shows why a robot was stopped. I also look after the build system and set up the CI that builds and tests every pull request.</p>
+            <p class="project-links"><a href="https://github.com/CU-Robotics/firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="claw" data-group="CU Robotics">
+            <h3 class="project-name">Robot claw</h3>
+            <ul class="tags" aria-label="Technologies"><li>CAD</li><li>Mechanical design</li><li>Carbon fiber</li><li>Claude</li></ul>
+            <figure class="frame">
+              <picture>
+                <source srcset="images/claw-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <img src="images/claw.webp" width="800" height="732" alt="3D render of a two-jaw claw turning in place, with black carbon fiber plates and jaws, silver metal links and gears, and an orange spring across the top" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>The claw, rendered from its CAD model</figcaption>
+            </figure>
+            <p class="project-text">A two-jaw claw that I designed with Claude. It goes on the end of a CU Robotics robot's arm, to pick up and move objects. The side plates and jaws are carbon fiber, and the links are aluminum.</p>
+            <figure class="shots">
+              <img src="images/claw-mechanism.webp" width="1600" height="700" alt="Close-up of the top of the claw: the orange spring stretched between two metal links, above a gear, push bars and a black carbon fiber plate" loading="lazy" decoding="async" />
+              <figcaption>The spring, gear and push bars</figcaption>
+            </figure>
+            <p class="project-text">One motor drives both jaws through a gear and a pair of push bars. Each jaw hangs from a parallel linkage, so the jaws stay at the same angle as they open and close, and a spring across the top pulls them open.</p>
+          </li>
+          <li class="project" id="amp-hardware" data-group="Capstone">
+            <h3 class="project-name">Neural guitar amp hardware</h3>
+            <ul class="tags" aria-label="Technologies"><li>KiCad</li><li>PCB design</li><li>Analog audio</li><li>Op-amps</li></ul>
+            <figure class="frame">
+              <img src="images/amp-audio-board-angle.webp" width="1000" height="641" alt="Angled 3D render of the amp's rev 2 audio board, with the Daisy Seed, audio jacks and screw terminals" loading="lazy" decoding="async" />
+              <figcaption>Daisy Seed3 carrier board (rev 2)</figcaption>
+            </figure>
+            <p class="project-text">Circuit boards for my capstone team's portable guitar amp, which uses neural networks to sound like real amps.</p>
+            <figure class="frame">
+              <img src="images/amp-audio-board-top.webp" width="1000" height="785" alt="Top-down 3D render of the rev 2 audio board" loading="lazy" decoding="async" />
+              <figcaption>The same board from above</figcaption>
+            </figure>
+            <p class="project-text">I designed the audio board, which takes in the guitar, carries the Daisy Seed audio processor and drives the headphones.</p>
+            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-hardware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="amp-firmware" data-group="Capstone">
+            <h3 class="project-name">Neural guitar amp firmware</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>Daisy Seed</li><li>Real-time DSP</li><li>Neural amp modeling</li></ul>
+            <figure class="frame is-chart">
+              <img src="images/amp-firmware-waveforms.svg?v=3" width="388" height="352" alt="Stacked waveforms of one note getting louder: a clean sine wave in, and the different distorted shapes that five amp models turn it into" loading="lazy" decoding="async" />
+              <figcaption>One note, louder from top to bottom, run through the firmware's five amp models</figcaption>
+            </figure>
+            <p class="project-text">Firmware for the same amp. It runs Neural Amp Modeler (NAM) models of five real guitar amps in real time at 48 kHz, plus effects and a touchscreen.</p>
+            <figure class="frame is-board">
+              <img src="images/daisy-seed3.webp" width="800" height="269" alt="A Daisy Seed3 audio processor board seen from above" loading="lazy" decoding="async" />
+              <figcaption>Daisy Seed3 (photo: Electrosmith)</figcaption>
+            </figure>
+            <p class="project-links"><a href="https://github.com/B1narySolutions/amp-firmware" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="plugins">
+            <h3 class="project-name">Right Half-Plane audio plugins</h3>
+            <ul class="tags" aria-label="Technologies"><li>C++</li><li>JUCE</li><li>Audio Units</li><li>DSP</li><li>CMake</li></ul>
+            <figure class="shots">
+              <picture>
+                <source srcset="images/rhp-damper-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/rhp-damper.avif" type="image/avif" />
+                <img src="images/rhp-damper-still.webp" width="1344" height="686" alt="Damper at work: turning up Depth makes pink cuts drop onto the ringing notes in a spectrum, and dragging a band up makes them cut deeper there" loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+            <p class="project-text">Audio Unit plugins for digital audio workstations. Damper finds harsh, ringing frequencies and turns them down only while they happen.</p>
+            <figure class="shots">
+              <picture>
+                <source srcset="images/rhp-clutch-still.webp" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/rhp-clutch.avif" type="image/avif" />
+                <img src="images/rhp-clutch-still.webp" width="1344" height="854" alt="Clutch at work: a flat time curve is pulled down into a stop and then a reverse, volume steps are painted below it, and saved patterns are switched" loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+            <p class="project-text">Clutch bends time and volume with curves you draw, for stutters, reverses and half-speed drops.</p>
+            <p class="project-links"><a href="https://github.com/roccoagain/rhp-plugins" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+          <li class="project" id="deep-dive">
+            <h3 class="project-name">Deep Dive</h3>
+            <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>WebGL 2</li><li>GLSL</li><li>Web Audio</li><li>Bun</li></ul>
+            <figure class="shots">
+              <picture>
+                <source srcset="images/deep-dive-still.webp?v=2" media="(prefers-reduced-motion: reduce)" />
+                <source srcset="images/deep-dive.avif?v=2" type="image/avif" />
+                <img src="images/deep-dive-still.webp?v=2" width="1280" height="640" alt="Deep Dive gameplay: divers cut through hordes in clouds of green gas and fire, then Mako leaps onto a boss and executes it in a burst of slashes" loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+            <p class="project-text">A roguelike inspired by Risk of Rain that runs in the browser. Pick a diver and fight through hordes and bosses.</p>
+            <p class="project-text">The pixel-art renderer is written directly in WebGL, the maps are randomly generated, and all the sound and music is synthesized in code.</p>
+            <p class="project-links"><a href="https://roccoantoniou.com/deep-dive/" target="_blank" rel="noopener noreferrer">Play in your browser ↗</a> <a href="https://github.com/roccoagain/deep-dive" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="activity">
+      <h2 class="block-title">Activity</h2>
+      <p class="block-lede" id="contrib-lede">Loading the last year from GitHub…</p>
+      <div class="graph-wrap">
+        <div class="graph" id="contrib-graph" role="img" aria-label="GitHub contribution graph for the last year"></div>
+      </div>
+      <div class="graph-legend" aria-hidden="true">
+        <span>Less</span>
+        <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i>
+        <span>More</span>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <a href="#top">Back to top</a>
+      <span class="colophon-links">
+        <a href="https://www.linkedin.com/in/roccoantoniou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/roccoagain" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>Rocco Antoniou · 2026</span>
+      </span>
+    </footer>
+  </main>
+
+  <script src="main.js?v=13" defer></script>
+  <script src="activity.js?v=4" defer></script>
+</body>
+</html>
